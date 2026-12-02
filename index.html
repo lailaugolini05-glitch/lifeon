@@ -269,6 +269,12 @@ button.chip[aria-pressed="true"]{background:var(--plum)!important;color:#fff!imp
 .tile{border-radius:22px}
 .card,.opt,.pick{border:1px solid #F6ECE6}
 button.teal{background:var(--plum)!important;color:#fff!important}
+.rc-img{overflow:hidden}
+.rc-img .ph,.ci .ph,.ico .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.rc-img .ph{z-index:0}.rc-img > span:not(.rc-emoji){z-index:1}
+.rc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.12) 100%);z-index:0;pointer-events:none}
+.ci{position:relative;overflow:hidden}
+.rc-badge,.rc-rate,.rc-logo{z-index:2}
 .emo{font-size:24px;line-height:1}
 .tile .ti.emo{font-size:26px}
 .bigbtn .bi.emo{font-size:28px}
@@ -3018,6 +3024,22 @@ function checkIn(mid){
 // ================= explore / rewards =================
 
 // ================= visual helpers =================
+const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=640&q=70`;
+const PH = {
+  coffee:"1495474472287-4d71bcdd2085", latte:"1511920170033-f8396924c348", croissant:"1555507036-ab1f4038808a", cookie:"1499636136210-6f4ee915583e",
+  smoothie:"1505252585461-04db1eb84625", gym:"1534438327276-14e5300c3a48", fitness:"1571019613454-1cb2f99b2d8b", shoes:"1542291026-7eec264c27ff",
+  yoga:"1544367567-0f2fcb009e0b", library:"1521587760476-6c12a4b040da", books:"1497633762265-9d179a990aa6", pasta:"1621996346565-e3dbc646d9a9",
+  football:"1574629810360-7efbbe195018", tennis:"1554068865-24cecd4e34b8", sunset:"1506905925346-21bda4d32df4", studygroup:"1522202176988-66273c2fd55f",
+  cafe:"1521017432531-fbd92d768814", grocery:"1542838132-92c53300491e", run:"1552674605-db6ffd4facb5", park:"1441974231531-c6227db76b6e", art:"1513364776144-60967b0f800f", events:"1492684223066-81342ee5ff30"
+};
+const KIND_PH = {cafe:"cafe", food:"pasta", gym:"gym", sport:"shoes", library:"library", culture:"art", services:"grocery", other:"grocery"};
+function offerPhoto(o, m){ if (m && m.photo) return m.photo; const t = (o.title||"").toLowerCase(); const map = [[/biscuit|cookie/,"cookie"],[/cornetto|croissant|breakfast/,"croissant"],[/shot|coffee|caff|cafè|espresso/,"coffee"],[/refill|drink|smoothie/,"smoothie"],[/shoe|running/,"shoes"],[/yoga/,"yoga"],[/class|lesson|course|month|gym|pack/,"fitness"],[/study|table/,"books"],[/shopping|grocer/,"grocery"],[/meal|lunch|dinner|pizza|pasta/,"pasta"]]; for (const [re,k] of map) if (re.test(t)) return UNS(PH[k]); return UNS(PH[KIND_PH[m.kind]||"cafe"]); }
+function actPhoto(a, m){ const t = (a.title||"").toLowerCase(); const map = [[/yoga/,"yoga"],[/run|corsa/,"run"],[/football|calcio|soccer/,"football"],[/padel|tennis/,"tennis"],[/latte|coffee/,"latte"],[/board|game/,"events"],[/study|silent/,"library"],[/workshop|art/,"art"]]; for (const [re,k] of map) if (re.test(t)) return UNS(PH[k]); return UNS(PH[KIND_PH[(m||{}).kind]||"events"]); }
+function invPhoto(iv){ const t = (iv.title||"").toLowerCase(); if (/padel|tennis/.test(t)) return UNS(PH.tennis); if (/football|calcio/.test(t)) return UNS(PH.football); if (/sunset|walk|park/.test(t)) return UNS(PH.sunset); return UNS(PH[({study:"studygroup", coffee:"cafe", walk:"park", sport:"tennis", gym:"gym", event:"events"})[iv.kind] || "events"]); }
+const CAT_PH = {cafe:"coffee", food:"pasta", fitness:"gym", more:"art", events:"events", map:"park"};
+const ph = url => `<img class="ph" src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
+document.addEventListener("error", e => { const t = e.target; if (t && t.classList && t.classList.contains("ph")) t.remove(); }, true);
+
 const KIND_ART = { cafe:["☕","#FFE3D6","#FFC4B4"], food:["🍝","#FFEBCC","#FFD29E"], gym:["🏋️","#D9F4EA","#B5E6D5"], sport:["👟","#D9F4EA","#B5E6D5"], library:["📚","#ECE6FF","#D3C6FF"], culture:["🎨","#FFE2F1","#F6C3E3"], services:["✂️","#FFF2CC","#FFE09A"], other:["🛍️","#FFF2CC","#FFE09A"] };
 function kindArt(k){ return KIND_ART[k] || KIND_ART.other; }
 function offerEmoji(o, m){ const t = (o.title||"").toLowerCase(); const map = [[/biscuit|cookie/,"🍪"],[/cornetto|croissant|breakfast/,"🥐"],[/shot|coffee|caff|cafè|espresso/,"☕"],[/refill/,"🧋"],[/drink|smoothie/,"🥤"],[/shoe|running/,"👟"],[/yoga/,"🧘"],[/class|lesson|course/,"🤸"],[/month|gym|pack/,"🏋️"],[/study|table/,"📚"],[/shopping|grocer/,"🛒"],[/meal|lunch|dinner|pizza|pasta/,"🍝"]]; for (const [re,e] of map) if (re.test(t)) return e; return kindArt(m.kind)[0]; }
@@ -3028,23 +3050,23 @@ const initials = s => String(s||"?").replace(/^(Caffè|Bar|The)\s+/i,"").split(/
 function rcard(x, small){
   const {mid, key, o, m} = x; const [, g1, g2] = kindArt(m.kind); const left = budgetLeft(mid, key, o); const bal = stats(S.me).balance; const cost = costOf(o); const need = cost - bal; const badge = dealBadge(o);
   const when = o.flashUntil ? "Flash · " + offerWindow(o) : !o.offPeak ? "Any time" : offerNow(o) ? "Now · " + offerWindow(o).replace(/^.*? (\d)/, "$1") : offerWindow(o);
-  return `<button class="rc ${small?"sm":""}" data-claim="${esc(mid)}|${esc(key)}"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${offerEmoji(o, m)}</span>${left<=5 && left>0 ? `<span class="rc-badge">Only ${left} left</span>` : left<=0 ? `<span class="rc-badge">Gone</span>` : ""}${m.rating ? `<span class="rc-rate">★ ${m.rating.toFixed(1)}</span>` : `<span class="rc-rate">New</span>`}<span class="rc-logo" style="color:${g2.replace("#","")?"#2B2238":""}">${esc(initials(m.name))}</span></span>
+  return `<button class="rc ${small?"sm":""}" data-claim="${esc(mid)}|${esc(key)}"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${offerEmoji(o, m)}</span>${ph(offerPhoto(o, m))}${left<=5 && left>0 ? `<span class="rc-badge">Only ${left} left</span>` : left<=0 ? `<span class="rc-badge">Gone</span>` : ""}${m.rating ? `<span class="rc-rate">★ ${m.rating.toFixed(1)}</span>` : `<span class="rc-rate">New</span>`}<span class="rc-logo" style="color:${g2.replace("#","")?"#2B2238":""}">${esc(initials(m.name))}</span></span>
     <span class="rc-body"><span class="rc-name">${esc(m.name)}</span><span class="rc-t">${esc(o.title)}</span><span class="rc-m">${esc(when)} | ${esc(placeDist(m).replace(/^in /,""))}</span>
     <span class="rc-foot">${badge ? `<span class="rc-off">${esc(badge)}</span>` : "<span></span>"}<span class="rc-pts">${cost} <small>pts</small></span></span>${need > 0 ? `<span class="rc-need">${need} pts to go</span>` : ""}</span></button>`;
 }
 function acard(x){ const {a, m} = x; const [, g1, g2] = kindArt(m.kind);
-  return `<div class="rc"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${actEmoji(a)}</span>${a.type==="team" ? `<span class="rc-badge">Looking for players</span>` : ""}<span class="rc-rate">${esc(fmtDate(a.date))}</span></span>
+  return `<div class="rc"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${actEmoji(a)}</span>${ph(actPhoto(a, m))}${a.type==="team" ? `<span class="rc-badge">Looking for players</span>` : ""}<span class="rc-rate">${esc(fmtDate(a.date))}</span></span>
     <span class="rc-body"><span class="rc-name">${esc(a.title)}</span><span class="rc-m">${esc(a.time)} · ${esc(m.name)} | ${esc(placeDist(m).replace(/^in /,""))}</span>${a.deal ? `<span class="rc-foot"><span class="rc-off">${esc(a.deal)}</span><span></span></span>` : ""}</span></div>`; }
 function icard(id, iv){
   const role = myRole(iv), left = spotsLeft(iv);
   const bg = ({study:["#ECE6FF","#D3C6FF"], coffee:["#FFE3D6","#FFC4B4"], walk:["#FFF2CC","#FFD9A0"], sport:["#D9F4EA","#B5E6D5"], gym:["#D9F4EA","#B5E6D5"], event:["#FFE2F1","#F6C3E3"]})[iv.kind] || ["#E3F2FB","#C6E4F5"];
   const action = role==="going" ? `<span class="chip on">You're going</span>` : role==="requested" ? `<span class="chip">Waiting for OK</span>` : role==="host" ? `<span class="chip">Manage</span>` : left <= 0 ? `<span class="chip">Full</span>` : `<span class="btn small" data-inv-join="${esc(id)}">${iv.approval ? "Ask to join" : "Join"}</span>`;
-  return `<div class="rc" data-inv-open="${esc(id)}" role="button" tabindex="0" style="cursor:pointer"><span class="rc-img" style="background:linear-gradient(140deg,${bg[0]},${bg[1]})"><span class="rc-emoji">${invEmoji(iv)}</span><span class="rc-rate">${esc(fmtDate(iv.date))} · ${esc(iv.time)}</span>${left>0 && left<=2 ? `<span class="rc-badge">${left===1 ? "1 spot left" : left+" spots left"}</span>` : ""}<span class="rc-logo"><img alt="" data-uid="${esc(iv.by)}" src="${avatar("?")}" style="width:100%;height:100%;border-radius:50%"></span></span>
+  return `<div class="rc" data-inv-open="${esc(id)}" role="button" tabindex="0" style="cursor:pointer"><span class="rc-img" style="background:linear-gradient(140deg,${bg[0]},${bg[1]})"><span class="rc-emoji">${invEmoji(iv)}</span>${ph(invPhoto(iv))}<span class="rc-rate">${esc(fmtDate(iv.date))} · ${esc(iv.time)}</span>${left>0 && left<=2 ? `<span class="rc-badge">${left===1 ? "1 spot left" : left+" spots left"}</span>` : ""}<span class="rc-logo"><img alt="" data-uid="${esc(iv.by)}" src="${avatar("?")}" style="width:100%;height:100%;border-radius:50%"></span></span>
     <span class="rc-body"><span class="rc-name">${esc(iv.title)}</span><span class="rc-m">${esc(invPlace(iv))}${invDist(iv) ? " | "+esc(invDist(iv)) : ""}</span><span class="rc-foot"><span class="small muted">${(iv.going||[]).length}/${iv.max||10} going</span>${action}</span></span></div>`;
 }
 function carousel(title, items, link){ if (!items.length) return ""; return `<section class="secrow"><div class="row between"><h2>${esc(title)}</h2>${link ? `<a href="#explore" class="circbtn" ${link} aria-label="See all">›</a>` : ""}</div><div class="car">${items.join("")}</div></section>`; }
 const CATROW = [["cafe","☕","Cafés","#FFE3D6"],["food","🍝","Food","#FFEBCC"],["fitness","🏋️","Fitness","#D9F4EA"],["more","🎨","Culture","#FFE2F1"],["events","🎉","Events","#ECE6FF"],["map","🗺️","Map","#E3F2FB"]];
-function catRow(){ return `<div class="catrow">${CATROW.map(([k,e,l,bg]) => `<button class="cat ${state.cat===k && route()==="explore" && state.exploreTab==="offers" ? "on" : ""}" data-catgo="${k}"><span class="ci" style="background:${bg}">${e}</span>${esc(l)}</button>`).join("")}</div>`; }
+function catRow(){ return `<div class="catrow">${CATROW.map(([k,e,l,bg]) => `<button class="cat ${state.cat===k && route()==="explore" && state.exploreTab==="offers" ? "on" : ""}" data-catgo="${k}"><span class="ci" style="background:${bg}">${e}${ph(UNS(PH[CAT_PH[k]]))}</span>${esc(l)}</button>`).join("")}</div>`; }
 function searchBar(){ return `<form class="searchbar" id="qForm"><span class="sb-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qIn" type="search" placeholder="Search places and rewards" value="${esc(state.q||"")}" aria-label="Search"></span><button type="button" class="sb-map" data-catgo="map" aria-label="Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button></form>`; }
 function locBar(){ return `<button class="locbar" data-locpick><span class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span><b>Current location</b><span class="lb-t">${esc(myTown())}</span><span class="lb-c">⌄</span></button>`; }
 function bindVisual(){
@@ -3600,7 +3622,7 @@ function inviteCard(id, iv){
   const action = role==="host" ? `<button class="small ${req?"":"ghost"}" data-inv-open="${esc(id)}">${req ? req+" want to join" : "Manage"}</button>`
     : role==="going" ? `<span class="chip on">You're going</span>` : role==="requested" ? `<span class="chip">Waiting for OK</span>` : role==="declined" ? `<span class="chip">Not this time</span>`
     : left <= 0 ? `<span class="chip">Full</span>` : `<button class="small" data-inv-join="${esc(id)}">${iv.approval ? "Ask to join" : "Join"}</button>`;
-  return `<div class="offer"><div class="ico emo" style="background:#FFF0E8">${invEmoji(iv)}</div><button class="invtap" data-inv-open="${esc(id)}" style="min-width:0"><span class="t" style="display:block">${esc(iv.title)}</span><span class="b" style="display:block">${esc(fmtDate(iv.date))} · ${esc(iv.time)} · ${esc(invPlace(iv))}${invDist(iv) ? " · "+esc(invDist(iv)) : ""}</span><span class="small muted" style="display:block">by <span data-uid="${esc(iv.by)}">Someone</span> · ${(iv.going||[]).length}/${iv.max||10} going${iv.audience==="group" ? " · group only" : ""}</span></button><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${action}</div></div>`;
+  return `<div class="offer"><div class="ico emo" style="background:#FFF0E8;position:relative;overflow:hidden">${invEmoji(iv)}${ph(invPhoto(iv))}</div><button class="invtap" data-inv-open="${esc(id)}" style="min-width:0"><span class="t" style="display:block">${esc(iv.title)}</span><span class="b" style="display:block">${esc(fmtDate(iv.date))} · ${esc(iv.time)} · ${esc(invPlace(iv))}${invDist(iv) ? " · "+esc(invDist(iv)) : ""}</span><span class="small muted" style="display:block">by <span data-uid="${esc(iv.by)}">Someone</span> · ${(iv.going||[]).length}/${iv.max||10} going${iv.audience==="group" ? " · group only" : ""}</span></button><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${action}</div></div>`;
 }
 async function updInvite(id, fn, ok){ const iv = clone(state.invites[id]); if (!iv) return false; fn(iv); try { await S.save("invites", id, iv); if (ok) toast(ok); return true; } catch(e){ toast("Couldn't update the invite. Check your connection."); return false; } }
 async function joinInvite(id){
