@@ -269,6 +269,60 @@ button.chip[aria-pressed="true"]{background:var(--plum)!important;color:#fff!imp
 .tile{border-radius:22px}
 .card,.opt,.pick{border:1px solid #F6ECE6}
 button.teal{background:var(--plum)!important;color:#fff!important}
+.emo{font-size:24px;line-height:1}
+.tile .ti.emo{font-size:26px}
+.bigbtn .bi.emo{font-size:28px}
+.ico.emo{font-size:20px;display:grid;place-items:center}
+.locbar{display:flex;align-items:center;gap:8px;background:none;color:var(--ink);padding:2px 0;font-size:15px;justify-content:flex-start;width:100%;font-weight:600;text-align:left}
+.locbar .lb-ic{width:34px;height:34px;border-radius:50%;background:#E6F4EE;color:#2C8A6E;display:grid;place-items:center;flex:none}
+.locbar .lb-ic svg{width:18px;height:18px}
+.locbar b{font-weight:800;white-space:nowrap}
+.locbar .lb-t{color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.locbar .lb-c{font-weight:800}
+.searchbar{display:flex;gap:10px;align-items:center}
+.searchbar .sb-in{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;padding:0 16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.searchbar .sb-in svg{width:20px;height:20px;flex:none;color:var(--ink)}
+.searchbar input{border:0;background:transparent;padding:13px 0;font-size:15px}
+.searchbar input:focus{outline:none}
+.searchbar .sb-map{width:48px;height:48px;padding:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);flex:none}
+.searchbar .sb-map svg{width:24px;height:24px}
+.catrow{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:4px 16px 6px;scrollbar-width:none}
+.catrow::-webkit-scrollbar,.car::-webkit-scrollbar{display:none}
+.cat{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;color:var(--ink);padding:0;font-size:12.5px;font-weight:700;border-radius:0}
+.cat .ci{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;font-size:36px;box-shadow:0 4px 14px rgba(150,100,80,.12);transition:transform .15s}
+.cat.on .ci{box-shadow:0 0 0 3px var(--plum)}
+.cat:active .ci{transform:scale(.94)}
+.secrow{display:flex;flex-direction:column;gap:10px}
+.secrow h2{font-size:21px;font-weight:800}
+.circbtn{width:36px;height:36px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+.rc{flex:none;width:262px;scroll-snap-align:start;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;text-align:left;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;font-weight:500;border:1px solid #F6ECE6}
+.rc-img{height:132px;position:relative;display:grid;place-items:center}
+.rc-emoji{font-size:66px;filter:drop-shadow(0 8px 12px rgba(80,40,40,.18))}
+.rc-badge{position:absolute;top:10px;left:10px;background:#FFF3C4;color:#5A4300;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.rc-rate{position:absolute;top:10px;right:10px;background:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;color:#2B2238}
+.rc-logo{position:absolute;left:12px;bottom:-18px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.12);color:#2B2238}
+.rc-body{padding:24px 14px 12px;display:flex;flex-direction:column;gap:3px}
+.rc-name{font-family:var(--display);font-weight:800;font-size:16.5px;line-height:1.2}
+.rc-t{font-size:14px;line-height:1.3}
+.rc-m{font-size:12.5px;color:var(--muted)}
+.rc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--line);margin-top:8px;padding-top:9px}
+.rc-pts{font-family:var(--display);font-weight:800;font-size:19px;color:#2B2238}
+.rc-pts small{font-size:12px;font-weight:700;color:var(--muted)}
+.rc-off{font-size:12px;font-weight:800;background:#FFE6E0;color:#B9473A;padding:4px 9px;border-radius:999px}
+.rc-need{font-size:11.5px;font-weight:700;color:var(--muted);text-align:right}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc.sm{width:auto}
+.rc.sm .rc-img{height:100px}
+.rc.sm .rc-emoji{font-size:50px}
+.rc.sm .rc-body{padding:22px 10px 10px}
+.rc.sm .rc-name{font-size:14.5px}
+.rc.sm .rc-t{font-size:13px}
+.rc.sm .rc-m{font-size:11.5px}
+.rc.sm .rc-rate,.rc.sm .rc-badge{font-size:11px;padding:3px 8px}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;text-align:center;text-decoration:none;border:1px solid #F6ECE6}
+.ptile .ti{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px}
 #guideBar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
 #guideBar .gb-in{pointer-events:auto;width:100%;max-width:440px;background:#2B2238;color:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 12px 40px rgba(43,34,56,.35);display:flex;flex-direction:column;gap:6px}
 #guideBar .gb-top{display:flex;align-items:center;gap:8px}
@@ -992,6 +1046,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script>
 // [it, es, fr, de]
 const T = {
+"You're going":["Partecipi", "Vas", "Tu y vas", "Du bist dabei"],
+"Waiting for OK":["In attesa di conferma", "Esperando confirmación", "En attente", "Wartet auf OK"],
+"Manage":["Gestisci", "Gestionar", "Gérer", "Verwalten"],
+"Full":["Completo", "Completo", "Complet", "Voll"],
+"1 spot left":["1 posto libero", "Queda 1 plaza", "Plus qu'1 place", "Noch 1 Platz"],
+"Current location":["Posizione attuale", "Ubicación actual", "Position actuelle", "Aktueller Standort"],
+"Search places and rewards":["Cerca locali e premi", "Busca sitios y recompensas", "Cherche lieux et récompenses", "Orte und Belohnungen suchen"],
+"Top picks near you":["I migliori vicino a te", "Lo mejor cerca de ti", "Le top près de toi", "Top-Tipps in deiner Nähe"],
+"Before it's gone":["Prima che finiscano", "Antes de que se acaben", "Avant qu'il n'y en ait plus", "Bevor es weg ist"],
+"Happening near you":["Succede vicino a te", "Pasa cerca de ti", "Ça se passe près de toi", "Los in deiner Nähe"],
+"Cafés":["Bar", "Cafés", "Cafés", "Cafés"],
+"Culture":["Cultura", "Cultura", "Culture", "Kultur"],
+"Map":["Mappa", "Mapa", "Carte", "Karte"],
+"Events":["Eventi", "Eventos", "Événements", "Events"],
+"New":["Nuovo", "Nuevo", "Nouveau", "Neu"],
+"Gone":["Finito", "Agotado", "Épuisé", "Weg"],
+"Clear":["Azzera", "Borrar", "Effacer", "Löschen"],
+"Location not available":["Posizione non disponibile", "Ubicación no disponible", "Position indisponible", "Standort nicht verfügbar"],
+"Fitness rewards":["Premi fitness", "Recompensas fitness", "Récompenses fitness", "Fitness-Belohnungen"],
+"See all":["Vedi tutti", "Ver todo", "Tout voir", "Alle ansehen"],
 "Cost":["Costo", "Coste", "Coût", "Kosten"],
 "One reward per place per week. At the counter, tap \"Show code\": it lasts 5 minutes, so screenshots don't work.":["Un premio per locale a settimana. Alla cassa tocca \"Mostra codice\": dura 5 minuti, quindi gli screenshot non funzionano.", "Una recompensa por local a la semana. En el mostrador, toca \"Mostrar código\": dura 5 minutos, así que las capturas no sirven.", "Une récompense par lieu et par semaine. Au comptoir, touche « Montrer le code » : il dure 5 minutes, les captures d'écran ne marchent pas.", "Eine Belohnung pro Ort und Woche. Tippe an der Theke auf „Code zeigen“: er gilt 5 Minuten, Screenshots klappen nicht."],
 "One reward per place per week. Try another place.":["Un premio per locale a settimana. Prova un altro posto.", "Una recompensa por local a la semana. Prueba otro sitio.", "Une récompense par lieu et par semaine. Essaie un autre lieu.", "Eine Belohnung pro Ort und Woche. Probier einen anderen Ort."],
@@ -1601,6 +1675,13 @@ const PATS = [
  [/^Want to join$/, m => ["Vogliono unirsi","Quieren unirse","Veulent venir","Wollen mitmachen"]],
  [/^(\d+)\/(\d+) going$/, m => [`${m[1]}/${m[2]} partecipano`,`${m[1]}/${m[2]} van`,`${m[1]}/${m[2]} participent`,`${m[1]}/${m[2]} dabei`]],
  [/^· (.+)$/, m => { const t = trText(m[1]); return t !== m[1] ? [0,1,2,3].map(() => "· " + t) : null; }],
+ [/^Only (\d+) left$/, m => [`Solo ${m[1]} rimasti`,`Solo quedan ${m[1]}`,`Plus que ${m[1]}`,`Nur noch ${m[1]}`]],
+ [/^(\d+) pts to go$/, m => [`mancano ${m[1]} pt`,`faltan ${m[1]} pts`,`encore ${m[1]} pts`,`noch ${m[1]} Pkt.`]],
+ [/^(\d+) results$/, m => [`${m[1]} risultati`,`${m[1]} resultados`,`${m[1]} résultats`,`${m[1]} Ergebnisse`]],
+ [/^Now$/, m => ["Ora","Ahora","Maintenant","Jetzt"]],
+ [/^(.+) · (\d+) pts$/, m => { const t = tr1(m[1]); return t ? [`${t} · ${m[2]} pt`,`${t} · ${m[2]} pts`,`${t} · ${m[2]} pts`,`${t} · ${m[2]} Pkt.`] : null; }],
+ [/^(.+) \| (.+)$/, m => { const a = trText(m[1]), b = trText(m[2]); return (a!==m[1]||b!==m[2]) ? [0,1,2,3].map(() => a + " | " + b) : null; }],
+ [/^(\d+) spots left$/, m => [`${m[1]} posti liberi`,`Quedan ${m[1]} plazas`,`Plus que ${m[1]} places`,`Noch ${m[1]} Plätze`]],
  [/^Saved: (.+)$/, m => [`Salvata: ${m[1]}`,`Guardada: ${m[1]}`,`Enregistrée : ${m[1]}`,`Gespeichert: ${m[1]}`]],
  [/^(\d+) min$/, m => null]
 ];
@@ -2139,7 +2220,7 @@ function avatar(name){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#B9A7FF"/><text x="32" y="41" font-family="Arial" font-size="24" font-weight="700" fill="#241B3D" text-anchor="middle">${esc(ini)}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
-const DEMO_KEY = "lifeon-sample-v11", BANNER_KEY = "lifeon-banner-off";
+const DEMO_KEY = "lifeon-sample-v12", BANNER_KEY = "lifeon-banner-off";
 const MODE_KEY = "lifeon-mode", LOCAL_KEY = "lifeon-local-v1", CAL_KEY = "lifeon-calendar";
 const getMode = () => { try { return localStorage.getItem(MODE_KEY) || "local"; } catch(e){ return "local"; } };
 function setMode(m){ try { localStorage.setItem(MODE_KEY, m); } catch(e){} }
@@ -2159,7 +2240,8 @@ async function makeDemo(){
     "demo-3": {profile:"free", baseline:200, town:"Rescaldina", blocked:["YouTube","Games"], joined:dkey(now-9*D), sessions:[sess(1,60,"solo",{kind:"evening"}), sess(2,50,"solo")], checkins:[{at:now-2*D, venueId:me},{at:now-5*D, venueId:me}], free:{}, coupons:[]}
   };
   const names = {[me]:"Sofia", "demo-1":"Giulia R.", "demo-2":"Marco B.", "demo-3":"Sara M."};
-  const shop = (name, kind, town, code, offers, activities, extra={}) => ({name, kind, town, address:"Via Roma 12", piva:"00000000000", ateco:"56.30.00", contact:"example", avgTicket:6, codeHash: code, owner:"team", example:false, createdAt:now-30*D, offers, activities, redeemed:[], ...extra});
+  const RATE = {"Caffè Aurora":4.6, "Officina Fitness":4.8, "RunUp Sport":4.4, "Studio Lounge":4.7, "Caffè del Borgo":4.5};
+  const shop = (name, kind, town, code, offers, activities, extra={}) => ({name, kind, town, rating:RATE[name], address:"Via Roma 12", piva:"00000000000", ateco:"56.30.00", contact:"example", avgTicket:6, codeHash: code, owner:"team", example:false, createdAt:now-30*D, offers, activities, redeemed:[], ...extra});
   const merchants = {
     d1: shop("Caffè Aurora","cafe","Castellanza", await sha("CAFE24"),
       {k1:{title:"Buy a coffee, get a biscuit free", tier:"small", cost:100, costToYou:0.3, budgetWeek:20, offPeak:true, days:[0,1,2,3,4], from:"14:00", to:"18:00", active:true, createdAt:now-9e5},
@@ -2396,7 +2478,7 @@ function render(){
   }
   $$("[data-guide]").forEach(b=>b.onclick=()=>openGuide());
   $$("#view [data-inv-open]").forEach(b => b.onclick = () => openInvite(b.dataset.invOpen));
-  $$("#view [data-inv-join]").forEach(b => b.onclick = () => joinInvite(b.dataset.invJoin));
+  $$("#view [data-inv-join]").forEach(b => b.onclick = e => { e.stopPropagation(); joinInvite(b.dataset.invJoin); });
   $$("#view [data-newinv]").forEach(b => b.onclick = () => openNewInvite());
   $$("#view [data-goinv]").forEach(b => b.onclick = () => { state.friendsTab = "invites"; go("friends"); });
   $$("#view [data-plan-start]").forEach(b => b.onclick = () => startPlanBlock(b.dataset.planStart));
@@ -2510,7 +2592,7 @@ function liveFriends(){
   return state.live.filter(p => p.by && p.by!==S.me && ids.has(p.by) && p.presence && p.presence.focusUntil > Date.now() && !seen.has(p.by) && seen.add(p.by));
 }
 const liveRows = live => live.map(x=>`<div class="row"><img class="ava" alt="" data-uid="${esc(x.by)}" src="${avatar("?")}"><span data-uid="${esc(x.by)}" style="font-weight:700">Someone</span><span class="muted small" style="margin-left:auto">${Math.max(1,Math.round((x.presence.focusUntil-Date.now())/60e3))} min left</span></div>`).join("");
-function bigFocus(kind, sub){ return `<button class="bigbtn ${kind==="move"?"move":"focus"}" data-focus="${kind}"><span class="bi">${kind==="evening"?ICON.moon:kind==="move"?ICON.walk:ICON.focus}</span><span><span class="bt">${esc(KIND_NAME[kind])}</span><span class="bs">${esc(sub)}</span></span><span class="go">›</span></button>`; }
+function bigFocus(kind, sub){ return `<button class="bigbtn ${kind==="move"?"move":"focus"}" data-focus="${kind}"><span class="bi emo">${kind==="evening"?"🌙":kind==="move"?"🏃":kind==="lunch"?"🥗":kind==="work"?"💼":"📵"}</span><span><span class="bt">${esc(KIND_NAME[kind])}</span><span class="bs">${esc(sub)}</span></span><span class="go">›</span></button>`; }
 const boredBtn = small => small ? `<button class="bigbtn soft" id="goBored"><span class="bi">${ICON.spark}</span><span><span class="bt">I'm bored</span><span class="bs">Ideas near you</span></span><span class="go">›</span></button>`
   : `<button class="bigbtn bored" id="goBored"><span class="bi">${ICON.spark}</span><span><span class="bt">I'm bored</span><span class="bs">Ideas near you</span></span><span class="go">›</span></button>`;
 function lockedLine(){ const b = meP().blocked||[]; return b.length ? "Locks "+b.slice(0,2).join(", ")+(b.length>2?" +"+(b.length-2):"") : "Lock distractions"; }
@@ -2518,8 +2600,8 @@ function activityCards(list, n){ return list.slice(0,n).map(({mid,a,m})=>`<div c
 function hello(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
 function quickTiles(){
   const prof = profile(); const fk = prof==="work"?"work":prof==="free"?"evening":"study";
-  const t = [["focus", prof==="free"?ICON.moon:ICON.focus, prof==="free"?"Offline":"Focus", "var(--accent)"],["move", ICON.walk, "Move", "var(--sport)"],["bored", ICON.spark, "I'm bored", "var(--plum)"],["checkin", ICON.shop, "Check in", "var(--teal)"]].filter(x => x[0] !== (prof==="active" ? "move" : "focus"));
-  return `<section class="tiles" style="grid-template-columns:repeat(3,1fr)" aria-label="Quick start">${t.map(([k,ic,l,c])=>`<button class="tile" data-quick="${k}" data-fk="${fk}"><span class="ti" style="background:color-mix(in srgb, ${c} 15%, transparent);color:${c}">${ic}</span>${l}</button>`).join("")}</section>`;
+  const t = [["focus", prof==="free"?"🌙":"🎯", prof==="free"?"Offline":"Focus", "#FFE3D6"],["move", "🏃", "Move", "#D9F4EA"],["bored", "✨", "I'm bored", "#ECE6FF"],["checkin", "📍", "Check in", "#FFE2F1"]].filter(x => x[0] !== (prof==="active" ? "move" : "focus"));
+  return `<section class="tiles" style="grid-template-columns:repeat(3,1fr)" aria-label="Quick start">${t.map(([k,ic,l,c])=>`<button class="tile" data-quick="${k}" data-fk="${fk}"><span class="ti emo" style="background:${c}">${ic}</span>${l}</button>`).join("")}</section>`;
 }
 function myGoals(){ return {...GOAL_DEFAULTS[profile()], ...((meP()||{}).goals||{})}; }
 function ring(v, max, color, label, unit){ const r=32, C=2*Math.PI*r, f=Math.min(1, max ? v/max : 0); return `<div class="goal"><div class="ring"><svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--sunk)" stroke-width="9"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}"/></svg><b>${esc(String(v))}</b></div><div class="small" style="font-weight:700">${esc(label)}</div><div class="small muted">of ${esc(String(max))}${esc(unit)}</div></div>`; }
@@ -2529,8 +2611,7 @@ function explorerCard(){ const n = Math.min(3, explorerCount()); return `<sectio
 function activeMain(p){
   const fit = liveOffers().filter(x=>["gym","sport"].includes(x.m.kind)).sort((a,b)=>dist(a.m)-dist(b.m)).slice(0,3);
   const sport = liveActivities().filter(x=>["sport","team","outdoor"].includes(x.a.type)).slice(0,3);
-  return `<section class="card"><div class="row between"><h3>Sport nearby</h3><a class="link small" href="#explore" data-tab="activities">All</a></div>${sport.length?`<div class="list">${activityCards(sport,3)}</div>`:`<p class="muted small">Nothing yet.</p>`}</section>
-  <section class="card"><div class="row between"><h3>Fitness rewards</h3><a class="link small" href="#explore" data-cat="fitness">All</a></div>${fit.length?`<div class="list">${fit.map(offerRow).join("")}</div>`:`<p class="muted small">Nothing yet.</p>`}</section>
+  return `${carousel("Fitness rewards", fit.map(x=>rcard(x)), 'data-catgo="fitness"')}
   ${explorerCard()}`;
 }
 function openCheckinPicker(){
@@ -2577,20 +2658,28 @@ function viewToday(){
       ${evening||ritualDone?`<div class="list" id="ritual">${["Write tomorrow's Top 3","Close every tab and app you don't need","Phone in another room for the first hour at home"].map((t,i)=>`<label class="task" style="flex-direction:row;color:var(--ink)"><input type="checkbox" data-rit="${i}" ${ritualDone?"checked disabled":""}><span>${t}</span></label>`).join("")}</div>`:`<p class="small muted">Opens after 16:00.</p>`}</section>`;
   } else if (prof==="active") { main = activeMain(p); } else {
     const acts = liveActivities();
-    main = `<section class="card"><div class="row between"><h3>Near you</h3><a class="link small" href="#explore" data-tab="activities">All</a></div>
-      ${acts.length?`<div class="list">${activityCards(acts,3)}</div>`:`<p class="muted small">Nothing yet.</p>`}</section>
-    <section class="card"><div class="row between"><h3>Challenge: 1 evening offline</h3>
+    main = `<section class="card"><div class="row between"><h3>Challenge: 1 evening offline</h3>
       ${(()=>{ const done = (p.sessions||[]).some(s=>s.ok && s.kind==="evening" && s.min>=60 && inThisWeek(s.start)); return done?'<span class="chip on">Done</span>':'<span class="chip">To do</span>'; })()}</div></section>
     ${explorerCard()}`;
   }
   const pk = prof==="work"?"work":prof==="free"?"evening":prof==="active"?"move":"study";
   const agendaToday = agendaItems(today(), 1).filter(it => it.allDay || (it.e || it.s) > Date.now() - 3600e3).length;
   const reqs = upcomingInvites().filter(([,iv]) => iv.by===S.me).reduce((s,[,iv]) => s + (iv.requests||[]).length, 0);
-  return `<h1 class="hello">${hello()}${S.kind==="cloud" && meP().name ? ", "+esc(meP().name) : ""}</h1>${scrollCard()}${bigFocus(pk, lockedLine())}${quickTiles()}
+  const offs = liveOffers();
+  const seenM = new Set(); const topL = offs.slice().sort((a,b)=>(b.m.rating||0)-(a.m.rating||0) || dist(a.m)-dist(b.m)).filter(x => !seenM.has(x.mid) && seenM.add(x.mid)).slice(0,6);
+  const topKeys = new Set(topL.map(x => x.mid+"|"+x.key));
+  const top = topL.map(x=>rcard(x));
+  const soon = offs.filter(x=>!topKeys.has(x.mid+"|"+x.key) && (x.o.flashUntil || (offerNow(x.o) && x.o.offPeak) || budgetLeft(x.mid,x.key,x.o)<=5 || x.o.tier==="small")).sort((a,b)=>(!!b.o.flashUntil)-(!!a.o.flashUntil)).slice(0,6).map(x=>rcard(x));
+  const evs = liveActivities().slice(0,6).map(acard);
+  return `${locBar()}${searchBar()}${catRow()}${scrollCard()}${bigFocus(pk, lockedLine())}${quickTiles()}
   ${reqs ? `<button class="banner" data-goinv style="text-align:left;border:0;width:100%;color:var(--ink)"><b>${reqs} ${reqs===1?"person wants":"people want"} to join your invite</b> ›</button>` : ""}
-  ${heroBlock(st)}${main}
+  ${carousel("Top picks near you", top, 'data-catgo="all"')}
+  ${heroBlock(st)}
+  ${carousel("Before it's gone", soon, 'data-catgo="all"')}
+  ${carousel("Happening near you", evs, 'data-catgo="events"')}
+  ${main}
   ${live.length?`<section class="card"><div class="row between"><h3>Focusing right now</h3><span class="live">${live.length} live</span></div><div class="list">${liveRows(live)}</div><button class="ghost full" data-join-focus>Join them</button></section>`:""}
-  ${nearOffers.length?`<section class="card"><div class="row between"><h3>Rewards open now</h3><a href="#explore" class="link small">All</a></div><div class="list">${nearOffers.map(offerRow).join("")}</div></section>`:""}`;
+`;
 }
 function bindToday(){
   $$("[data-quick]").forEach(b=>b.onclick=()=>{ const k = b.dataset.quick; if (k==="focus") openFocus(b.dataset.fk); else if (k==="move") openFocus("move"); else if (k==="bored") openBored(); else openCheckinPicker(); });
@@ -2603,7 +2692,7 @@ function bindToday(){
   $$("[data-topt]").forEach(inp=>inp.onchange=async()=>{ const np = clone(meP()); if (!np.work || np.work.date!==today()) np.work = {date:today(), top3:[{t:"",done:false},{t:"",done:false},{t:"",done:false}]}; np.work.top3[+inp.dataset.topt].t = inp.value.trim().slice(0,80); await writeMe(np); });
   $$("[data-top]").forEach(c=>c.onchange=async()=>{ const np = clone(meP()); if (!np.work || np.work.date!==today()) return; np.work.top3[+c.dataset.top].done = c.checked; if (await writeMe(np) && c.checked) toast("Priority done."); });
   const rit = $("#ritual"); if (rit) { const boxes = $$("[data-rit]", rit); boxes.forEach(b=>b.onchange=async()=>{ if (boxes.every(x=>x.checked)) { const np = clone(meP()); np.ritual = {...(np.ritual||{}), [today()]:true}; if (await writeMe(np)) toast("Shutdown done. Enjoy your evening."); } }); }
-  bindOfferButtons();
+  bindOfferButtons(); bindVisual();
 }
 
 // ================= study =================
@@ -2927,6 +3016,51 @@ function checkIn(mid){
 }
 
 // ================= explore / rewards =================
+
+// ================= visual helpers =================
+const KIND_ART = { cafe:["☕","#FFE3D6","#FFC4B4"], food:["🍝","#FFEBCC","#FFD29E"], gym:["🏋️","#D9F4EA","#B5E6D5"], sport:["👟","#D9F4EA","#B5E6D5"], library:["📚","#ECE6FF","#D3C6FF"], culture:["🎨","#FFE2F1","#F6C3E3"], services:["✂️","#FFF2CC","#FFE09A"], other:["🛍️","#FFF2CC","#FFE09A"] };
+function kindArt(k){ return KIND_ART[k] || KIND_ART.other; }
+function offerEmoji(o, m){ const t = (o.title||"").toLowerCase(); const map = [[/biscuit|cookie/,"🍪"],[/cornetto|croissant|breakfast/,"🥐"],[/shot|coffee|caff|cafè|espresso/,"☕"],[/refill/,"🧋"],[/drink|smoothie/,"🥤"],[/shoe|running/,"👟"],[/yoga/,"🧘"],[/class|lesson|course/,"🤸"],[/month|gym|pack/,"🏋️"],[/study|table/,"📚"],[/shopping|grocer/,"🛒"],[/meal|lunch|dinner|pizza|pasta/,"🍝"]]; for (const [re,e] of map) if (re.test(t)) return e; return kindArt(m.kind)[0]; }
+function actEmoji(a){ const t = (a.title||"").toLowerCase(); const map = [[/yoga/,"🧘"],[/run|corsa/,"🏃"],[/football|calcio|soccer/,"⚽"],[/padel|tennis/,"🎾"],[/latte|coffee/,"☕"],[/board|game/,"🎲"],[/study|silent/,"📚"],[/workshop|art/,"🎨"],[/music|concert/,"🎵"]]; for (const [re,e] of map) if (re.test(t)) return e; return ({sport:"⚽", team:"⚽", workshop:"🎨", study:"📚", event:"🎉", outdoor:"🌳"})[a.type] || "📅"; }
+function invEmoji(iv){ const t = (iv.title||"").toLowerCase(); if (/padel|tennis/.test(t)) return "🎾"; if (/football|calcio/.test(t)) return "⚽"; if (/sunset|walk/.test(t)) return "🌅"; return ({study:"📚", coffee:"☕", walk:"🚶", sport:"🎾", gym:"🏋️", event:"🎉"})[iv.kind] || "✨"; }
+function dealBadge(o){ const t = o.title||""; const m = t.match(/−\s?\d+\s?%/) || t.match(/2[- ]for[- ]1|2 (classes|drinks) for the price of 1/i); if (m) return /%/.test(m[0]) ? m[0].replace(/\s/g,"") : "2×1"; if (/free/i.test(t)) return "🎁"; return ""; }
+const initials = s => String(s||"?").replace(/^(Caffè|Bar|The)\s+/i,"").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();
+function rcard(x, small){
+  const {mid, key, o, m} = x; const [, g1, g2] = kindArt(m.kind); const left = budgetLeft(mid, key, o); const bal = stats(S.me).balance; const cost = costOf(o); const need = cost - bal; const badge = dealBadge(o);
+  const when = o.flashUntil ? "Flash · " + offerWindow(o) : !o.offPeak ? "Any time" : offerNow(o) ? "Now · " + offerWindow(o).replace(/^.*? (\d)/, "$1") : offerWindow(o);
+  return `<button class="rc ${small?"sm":""}" data-claim="${esc(mid)}|${esc(key)}"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${offerEmoji(o, m)}</span>${left<=5 && left>0 ? `<span class="rc-badge">Only ${left} left</span>` : left<=0 ? `<span class="rc-badge">Gone</span>` : ""}${m.rating ? `<span class="rc-rate">★ ${m.rating.toFixed(1)}</span>` : `<span class="rc-rate">New</span>`}<span class="rc-logo" style="color:${g2.replace("#","")?"#2B2238":""}">${esc(initials(m.name))}</span></span>
+    <span class="rc-body"><span class="rc-name">${esc(m.name)}</span><span class="rc-t">${esc(o.title)}</span><span class="rc-m">${esc(when)} | ${esc(placeDist(m).replace(/^in /,""))}</span>
+    <span class="rc-foot">${badge ? `<span class="rc-off">${esc(badge)}</span>` : "<span></span>"}<span class="rc-pts">${cost} <small>pts</small></span></span>${need > 0 ? `<span class="rc-need">${need} pts to go</span>` : ""}</span></button>`;
+}
+function acard(x){ const {a, m} = x; const [, g1, g2] = kindArt(m.kind);
+  return `<div class="rc"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${actEmoji(a)}</span>${a.type==="team" ? `<span class="rc-badge">Looking for players</span>` : ""}<span class="rc-rate">${esc(fmtDate(a.date))}</span></span>
+    <span class="rc-body"><span class="rc-name">${esc(a.title)}</span><span class="rc-m">${esc(a.time)} · ${esc(m.name)} | ${esc(placeDist(m).replace(/^in /,""))}</span>${a.deal ? `<span class="rc-foot"><span class="rc-off">${esc(a.deal)}</span><span></span></span>` : ""}</span></div>`; }
+function icard(id, iv){
+  const role = myRole(iv), left = spotsLeft(iv);
+  const bg = ({study:["#ECE6FF","#D3C6FF"], coffee:["#FFE3D6","#FFC4B4"], walk:["#FFF2CC","#FFD9A0"], sport:["#D9F4EA","#B5E6D5"], gym:["#D9F4EA","#B5E6D5"], event:["#FFE2F1","#F6C3E3"]})[iv.kind] || ["#E3F2FB","#C6E4F5"];
+  const action = role==="going" ? `<span class="chip on">You're going</span>` : role==="requested" ? `<span class="chip">Waiting for OK</span>` : role==="host" ? `<span class="chip">Manage</span>` : left <= 0 ? `<span class="chip">Full</span>` : `<span class="btn small" data-inv-join="${esc(id)}">${iv.approval ? "Ask to join" : "Join"}</span>`;
+  return `<div class="rc" data-inv-open="${esc(id)}" role="button" tabindex="0" style="cursor:pointer"><span class="rc-img" style="background:linear-gradient(140deg,${bg[0]},${bg[1]})"><span class="rc-emoji">${invEmoji(iv)}</span><span class="rc-rate">${esc(fmtDate(iv.date))} · ${esc(iv.time)}</span>${left>0 && left<=2 ? `<span class="rc-badge">${left===1 ? "1 spot left" : left+" spots left"}</span>` : ""}<span class="rc-logo"><img alt="" data-uid="${esc(iv.by)}" src="${avatar("?")}" style="width:100%;height:100%;border-radius:50%"></span></span>
+    <span class="rc-body"><span class="rc-name">${esc(iv.title)}</span><span class="rc-m">${esc(invPlace(iv))}${invDist(iv) ? " | "+esc(invDist(iv)) : ""}</span><span class="rc-foot"><span class="small muted">${(iv.going||[]).length}/${iv.max||10} going</span>${action}</span></span></div>`;
+}
+function carousel(title, items, link){ if (!items.length) return ""; return `<section class="secrow"><div class="row between"><h2>${esc(title)}</h2>${link ? `<a href="#explore" class="circbtn" ${link} aria-label="See all">›</a>` : ""}</div><div class="car">${items.join("")}</div></section>`; }
+const CATROW = [["cafe","☕","Cafés","#FFE3D6"],["food","🍝","Food","#FFEBCC"],["fitness","🏋️","Fitness","#D9F4EA"],["more","🎨","Culture","#FFE2F1"],["events","🎉","Events","#ECE6FF"],["map","🗺️","Map","#E3F2FB"]];
+function catRow(){ return `<div class="catrow">${CATROW.map(([k,e,l,bg]) => `<button class="cat ${state.cat===k && route()==="explore" && state.exploreTab==="offers" ? "on" : ""}" data-catgo="${k}"><span class="ci" style="background:${bg}">${e}</span>${esc(l)}</button>`).join("")}</div>`; }
+function searchBar(){ return `<form class="searchbar" id="qForm"><span class="sb-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qIn" type="search" placeholder="Search places and rewards" value="${esc(state.q||"")}" aria-label="Search"></span><button type="button" class="sb-map" data-catgo="map" aria-label="Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button></form>`; }
+function locBar(){ return `<button class="locbar" data-locpick><span class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span><b>Current location</b><span class="lb-t">${esc(myTown())}</span><span class="lb-c">⌄</span></button>`; }
+function bindVisual(){
+  $$("#view [data-catgo]").forEach(b => b.onclick = () => { const k = b.dataset.catgo; if (k==="events") state.exploreTab = "activities"; else if (k==="map") state.exploreTab = "map"; else { state.exploreTab = "offers"; state.cat = state.cat===k && route()==="explore" ? "all" : k; } go("explore"); });
+  const qf = $("#qForm"); if (qf) qf.onsubmit = e => { e.preventDefault(); state.q = $("#qIn").value.trim(); state.exploreTab = "offers"; if (route()==="explore") render(); else go("explore"); };
+  const qi = $("#qIn"); if (qi && route()==="explore") qi.addEventListener("search", () => { if (!qi.value) { state.q = ""; render(); } });
+  $$("#view [data-locpick]").forEach(b => b.onclick = () => openLocPick());
+}
+function openLocPick(){
+  const el = flow("Location");
+  el.innerHTML = `<div class="in"><div class="row between"><h2>Where are you?</h2><button class="ghost small" data-close>Close</button></div><div class="card"><button class="full" id="lpGps">${ICON.pin} Use my location</button><label for="lpTown">Or search your city${townField("lpTown", myTown())}</label><button class="ghost full" id="lpSave">Save</button></div></div>`;
+  $("[data-close]", el).onclick = () => el.remove();
+  $("#lpGps", el).onclick = async () => { const n = await locate(); if (!n) { toast("Location not available"); return; } const np = clone(meP()); np.town = n.town; if (await writeMe(np)) { el.remove(); toast("Found you near " + n.town + "."); } };
+  $("#lpSave", el).onclick = async () => { const t = townVal("#lpTown", null); if (!t) return; const np = clone(meP()); np.town = t; state.here = null; if (await writeMe(np)) el.remove(); };
+}
+
 function offerRow(x){
   const {mid, key, o, m} = x; const avail = offerNow(o), left = budgetLeft(mid, key, o); const bal = stats(S.me).balance; const already = myWeekAt(mid);
   return `<div class="offer"><div class="ico">${ICON[m.kind]||ICON.other}</div>
@@ -2958,7 +3092,8 @@ function confirmClaim(mid, key){
 function viewExplore(){
   const t = state.exploreTab, st = stats(S.me);
   const all = liveOffers().sort((a,b)=>dist(a.m)-dist(b.m) || costOf(a.o)-costOf(b.o));
-  const shown = state.cat==="all" ? all : all.filter(x=>CATS[state.cat][1].includes(x.m.kind));
+  const q = (state.q||"").toLowerCase();
+  const shown = (state.cat==="all" || !CATS[state.cat] ? all : all.filter(x=>CATS[state.cat][1].includes(x.m.kind))).filter(x => !q || [x.o.title, x.m.name, x.m.town, tr1(x.o.title)||""].join(" ").toLowerCase().includes(q));
   const wallet = (meP().coupons||[]).slice().reverse();
   const acts = liveActivities();
   const prof = profile();
@@ -2966,10 +3101,10 @@ function viewExplore(){
   let body = "";
   const nearest = Math.min(999, ...Object.values(state.merchants).filter(m => m && !m.example).map(m => dist(m)));
   const notHere = nearest > 30 ? `<section class="card" style="background:var(--teal-soft)"><h3>LifeOn isn't in ${esc(myTown())} yet</h3><p class="small">The pilot runs around Castellanza and Legnano. You can already focus, move and earn points: rewards near you arrive when local shops join.</p><button class="small" data-share-shop style="align-self:flex-start">Invite a shop you love</button></section>` : "";
-  if (t==="offers") body = `${notHere}<section class="card"><div class="chips">${Object.entries(CATS).map(([k,[l]])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${state.cat===k}">${l}</button>`).join("")}</div>${shown.length?Object.keys(TIERS).map(tier=>{ const l = shown.filter(x=>x.o.tier===tier); return l.length?`<div style="display:flex;flex-direction:column;gap:10px"><h3>${esc(TIERS[tier].label)}</h3><div class="list">${l.map(offerRow).join("")}</div></div>`:""; }).join(""):`<div class="empty"><p>No rewards yet.</p></div>`}</section>`;
-  if (t==="activities") body = `<section class="card"><div class="row between"><h2>Invites near you</h2><button class="small" data-newinv>+ New</button></div>${(() => { const l = upcomingInvites().filter(([,iv]) => iv.by!==S.me).slice(0,5); return l.length ? `<div class="list">${l.map(([id,iv]) => inviteCard(id, iv)).join("")}</div>` : `<p class="small muted">No invites yet.</p>`; })()}</section>
+  if (t==="offers") body = `${notHere}${searchBar()}${catRow()}${q || state.cat!=="all" ? `<div class="row between"><span class="small muted">${shown.length} results</span><button class="ghost small" data-clearq>Clear</button></div>` : ""}${shown.length?Object.keys(TIERS).map(tier=>{ const l = shown.filter(x=>x.o.tier===tier); return l.length?`<section class="secrow"><h2>${esc(TIERS[tier].label)} · ${TIERS[tier].cost} pts</h2><div class="rgrid">${l.map(x=>rcard(x,true)).join("")}</div></section>`:""; }).join(""):`<div class="empty"><p>No rewards yet.</p></div>`}`;
+  if (t==="activities") body = `<section class="card"><div class="row between"><h2>Invites near you</h2><button class="small" data-newinv>+ New</button></div>${(() => { const l = upcomingInvites().filter(([,iv]) => iv.by!==S.me).slice(0,5); return l.length ? `<div class="car" style="margin:0 -16px">${l.map(([id,iv]) => icard(id, iv)).join("")}</div>` : `<p class="small muted">No invites yet.</p>`; })()}</section>
   ${otherAppsCard()}
-  <section class="card"><h2>Events</h2>${actsSorted.length?`<div class="list">${activityCards(actsSorted, 20)}</div>`:`<div class="empty"><p>No events yet.</p></div>`}</section>`;
+  ${actsSorted.length ? carousel("Events", actsSorted.map(acard)) : `<section class="card"><h2>Events</h2><div class="empty"><p>No events yet.</p></div></section>`}`;
   if (t==="map") { const pl = mapPlaces();
     body = `<section class="card"><div class="row between"><h2>Around you</h2><button class="ghost small" id="locBtn">${ICON.pin} ${state.here?"Update":"Use my location"}</button></div>
       <div id="map" role="img" aria-label="Map of partner places"></div><div id="mapInfo"></div></section>
@@ -3019,6 +3154,7 @@ function showPin(){
   $$("[data-checkin]", box).forEach(b => b.onclick = () => checkIn(b.dataset.checkin));
 }
 function bindExplore(){
+  bindVisual(); $$("[data-clearq]").forEach(b => b.onclick = () => { state.q = ""; state.cat = "all"; render(); });
   $$("[data-share-shop]").forEach(b => b.onclick = async () => { const txt = "Hi! I use LifeOn: people earn points by putting the phone down and spend them in local shops. Join for free and get new customers in your quiet hours: " + location.origin + location.pathname; try { if (navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); toast("Message copied: send it to the shop"); } } catch(e){} });
   if ($("#map")) drawMap();
   const lb = $("#locBtn"); if (lb) lb.onclick = async () => { lb.disabled = true; const n = await locate(); if (!n) { lb.disabled = false; toast("Couldn't get your location. Check the permission in your browser settings."); return; } render(); };
@@ -3027,7 +3163,7 @@ function bindExplore(){
   $$("#view [data-osm-inv]").forEach(b=>b.onclick=()=>{ const x = (state.osmList||[])[Number(b.dataset.osmInv)]; if (!x) return; const kind = {gym:"gym", sport:"sport", park:"walk", library:"study", cafe:"coffee", pool:"sport", culture:"event"}[state.osmCat] || "other"; openNewInvite({place:x.name, lat:x.lat, lng:x.lng, kind}); });
   $$("[data-et]").forEach(b=>b.onclick=()=>{ state.exploreTab=b.dataset.et; render(); });
   $$("button[data-cat]").forEach(b=>b.onclick=()=>{ state.cat=b.dataset.cat; render(); });
-  bindOfferButtons();
+  bindOfferButtons(); bindVisual();
   $$("[data-show]").forEach(b=>b.onclick=async()=>{ const np = clone(meP()); const c = (np.coupons||[]).find(x=>x.id===b.dataset.show); if (!c) return; c.liveCode = "LO-"+rid(5); c.liveExp = Date.now()+5*60e3; b.disabled = true; if (await writeMe(np)) render(); else b.disabled = false; });
   $$("#view [data-qr]").forEach(el => { try { if (!window.QRCode) { el.remove(); return; } new QRCode(el, {text:el.dataset.qr, width:200, height:200, colorDark:"#2B2238", colorLight:"#ffffff"}); } catch(e){} });
   clearInterval(expTimer);
@@ -3043,7 +3179,7 @@ function viewFriends(){
     return `${seg}<section class="card" style="background:var(--sport);color:var(--sport-ink)"><h2>Do things together</h2><p class="small" style="opacity:.92">Study, run, padel, coffee.</p><button class="full" data-newinv style="background:var(--sport-ink);color:var(--sport)">+ New invite</button></section>
     ${hosting.length ? `<section class="card"><h3>Your invites</h3><div class="list">${hosting.map(([id,iv]) => inviteCard(id, iv)).join("")}</div></section>` : `""`}
     ${going.length ? `<section class="card"><h3>You're going</h3><div class="list">${going.map(([id,iv]) => inviteCard(id, iv)).join("")}</div></section>` : ""}
-    <section class="card"><h3>Invites near you</h3>${near.length ? `<div class="list">${near.map(([id,iv]) => inviteCard(id, iv)).join("")}</div>` : `<p class="small muted">${S.kind==="local" ? "Sign in to see invites nearby." : "No invites yet."}</p>`}</section>`;
+    ${near.length ? carousel("Invites near you", near.map(([id,iv]) => icard(id, iv))) : `<section class="card"><h3>Invites near you</h3><p class="small muted">${S.kind==="local" ? "Sign in to see invites nearby." : "No invites yet."}</p></section>`}`;
   }
   return `${seg}${live.length?`<section class="card"><div class="row between"><h3>Focusing right now</h3><span class="live">${live.length} live</span></div><div class="list">${liveRows(live)}</div><button class="ghost full" data-join-focus>Join them</button></section>`:""}
   ${mine.length ? mine.map(([c,g])=>groupCard(c,g)).join("") : ""}
@@ -3079,22 +3215,21 @@ function activityList(){
 }
 function viewPlan(){
   const st = stats(S.me), g = myGoals(), prof = profile();
-  const row = (attr, icon, t, s) => `<button type="button" ${attr}><span class="ico">${icon}</span><span>${t}<span class="sub">${s}</span></span></button>`;
-  const lnk = (href, icon, t, s) => `<a href="${href}"><span class="ico">${icon}</span><span>${t}<span class="sub">${s}</span></span></a>`;
+  const tile = (attr, e, t, bg) => `<${attr.startsWith("href")?"a":"button type=\"button\""} ${attr} class="ptile"><span class="ti emo" style="background:${bg}">${e}</span>${t}</${attr.startsWith("href")?"a":"button"}>`;
   const tools = [
-    lnk("#agenda", ICON.cal, "Agenda", "Your day and week"),
-    row('data-tool="ai"', ICON.spark, "Plan with AI", "Optional: AI suggests a plan"),
-    prof==="study" ? lnk("#study", ICON.book, "Study plan", "Exams, tasks, countdown") : "",
-    prof==="study" ? lnk("#learn", ICON.bulb, "Study tips", "Pomodoro, active recall…") : "",
-    lnk("#train", ICON.gym, "Workouts", "Build and track your training"),
-    lnk("#eat", ICON.food, "Eat well", "Simple healthy meals"),
-    lnk("#remind", ICON.bell, "Reminders", "Nudges and notifications")
+    tile('href="#agenda"', "📅", "Agenda", "#FFE3D6"),
+    prof==="study" ? tile('href="#study"', "📖", "Study plan", "#ECE6FF") : "",
+    prof==="study" ? tile('href="#learn"', "💡", "Study tips", "#FFF2CC") : "",
+    tile('href="#train"', "🏋️", "Workouts", "#D9F4EA"),
+    tile('href="#eat"', "🥗", "Eat well", "#E3F5D8"),
+    tile('href="#remind"', "🔔", "Reminders", "#FFE2F1"),
+    tile('data-tool="ai"', "✨", "Plan with AI", "#E3F2FB")
   ].join("");
   return `<h1 class="hello">Your plan</h1>
   ${goalsBlock(st)}
   <details class="more" id="goalsFold"><summary>Change goals</summary><div class="card"><form id="goalForm" style="display:flex;flex-direction:column;gap:12px"><div class="grid3"><label for="gF">Focus hours<input id="gF" type="number" min="1" max="60" value="${g.focus}"></label><label for="gM">Workouts<input id="gM" type="number" min="0" max="21" value="${g.move}"></label><label for="gP">Points<input id="gP" type="number" min="50" max="1050" step="50" value="${g.points}"></label></div><button class="ghost small" type="submit" style="align-self:flex-start">Save</button></form></div></details>
   ${dayAgendaCard()}
-  <section class="card"><h3>Tools</h3><div class="menu">${tools}</div></section>`;
+  <section class="secrow"><h2>Tools</h2><div class="ptiles">${tools}</div></section>`;
 }
 function bindPlan(){
   const gf = $("#goalForm"); if (gf) gf.onsubmit = async e => { e.preventDefault(); const np = clone(meP()); np.goals = {focus:Math.max(1, Number($("#gF").value)||1), move:Math.max(0, Number($("#gM").value)||0), points:Math.max(50, Number($("#gP").value)||50)}; if (await writeMe(np)) toast("Goals saved"); };
@@ -3121,11 +3256,11 @@ function viewMe(){
   const strip = s => s.replace(/^<section class="card">/, "").replace(/<\/section>$/, "");
   const hasShop = !!state.merchants[S.me];
   const menu = [
-    `<a href="#why"><span class="ico">${ICON.spark}</span>Why LifeOn</a>`,
-    `<button type="button" data-guide><span class="ico">${ICON.bulb}</span>How points work</button>`,
-    `<a href="#block"><span class="ico">${ICON.lock}</span>Block apps for real</a>`,
-    hasShop ? `<a href="#shop"><span class="ico">${ICON.shop}</span>My shop</a>` : `<button type="button" id="goShop"><span class="ico">${ICON.shop}</span>I have a business</button>`,
-    S.canEdit ? `<a href="#team"><span class="ico">${ICON.team}</span>Team</a>` : ""
+    `<a href="#why"><span class="ico emo" style="background:#ECE6FF">💜</span>Why LifeOn</a>`,
+    `<button type="button" data-guide><span class="ico emo" style="background:#FFF2CC">⭐</span>How points work</button>`,
+    `<a href="#block"><span class="ico emo" style="background:#FFE3D6">🔒</span>Block apps for real</a>`,
+    hasShop ? `<a href="#shop"><span class="ico emo" style="background:#D9F4EA">🏪</span>My shop</a>` : `<button type="button" id="goShop"><span class="ico emo" style="background:#D9F4EA">🏪</span>I have a business</button>`,
+    S.canEdit ? `<a href="#team"><span class="ico emo" style="background:#E3F2FB">🛡️</span>Team</a>` : ""
   ].join("");
   return `<section class="card"><div class="row"><img alt="" data-uid="${esc(S.me)}" src="${avatar("?")}" style="width:56px;height:56px;border-radius:50%"><div><h2 data-uid="${esc(S.me)}">You</h2><p class="small muted">${esc(PROFILES[p.profile]?.label||"")} · ${esc(p.town)}</p></div></div>
     <div class="grid2"><div class="stat"><span class="n">${fmtMin(st.focusMin)}</span><span class="k">time won back</span></div><div class="stat"><span class="n">${st.earned}</span><span class="k">points earned</span></div></div>
@@ -3465,7 +3600,7 @@ function inviteCard(id, iv){
   const action = role==="host" ? `<button class="small ${req?"":"ghost"}" data-inv-open="${esc(id)}">${req ? req+" want to join" : "Manage"}</button>`
     : role==="going" ? `<span class="chip on">You're going</span>` : role==="requested" ? `<span class="chip">Waiting for OK</span>` : role==="declined" ? `<span class="chip">Not this time</span>`
     : left <= 0 ? `<span class="chip">Full</span>` : `<button class="small" data-inv-join="${esc(id)}">${iv.approval ? "Ask to join" : "Join"}</button>`;
-  return `<div class="offer"><div class="ico">${invIcon(iv)}</div><button class="invtap" data-inv-open="${esc(id)}" style="min-width:0"><span class="t" style="display:block">${esc(iv.title)}</span><span class="b" style="display:block">${esc(fmtDate(iv.date))} · ${esc(iv.time)} · ${esc(invPlace(iv))}${invDist(iv) ? " · "+esc(invDist(iv)) : ""}</span><span class="small muted" style="display:block">by <span data-uid="${esc(iv.by)}">Someone</span> · ${(iv.going||[]).length}/${iv.max||10} going${iv.audience==="group" ? " · group only" : ""}</span></button><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${action}</div></div>`;
+  return `<div class="offer"><div class="ico emo" style="background:#FFF0E8">${invEmoji(iv)}</div><button class="invtap" data-inv-open="${esc(id)}" style="min-width:0"><span class="t" style="display:block">${esc(iv.title)}</span><span class="b" style="display:block">${esc(fmtDate(iv.date))} · ${esc(iv.time)} · ${esc(invPlace(iv))}${invDist(iv) ? " · "+esc(invDist(iv)) : ""}</span><span class="small muted" style="display:block">by <span data-uid="${esc(iv.by)}">Someone</span> · ${(iv.going||[]).length}/${iv.max||10} going${iv.audience==="group" ? " · group only" : ""}</span></button><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${action}</div></div>`;
 }
 async function updInvite(id, fn, ok){ const iv = clone(state.invites[id]); if (!iv) return false; fn(iv); try { await S.save("invites", id, iv); if (ok) toast(ok); return true; } catch(e){ toast("Couldn't update the invite. Check your connection."); return false; } }
 async function joinInvite(id){
@@ -3992,7 +4127,7 @@ function viewEat(){
     body = `<section class="card"><h3>Find a recipe</h3><form id="mealForm" class="row"><input id="mealQ" type="search" placeholder="e.g. pasta, chicken, salmon" value="${esc(q)}" aria-label="Search recipes"><button class="small" type="submit">Search</button></form>
       <div class="chips">${[["Pasta","pasta"],["Chicken","chicken"],["Fish","fish"],["Eggs","egg"],["Salad","salad"],["Soup","soup"],["Vegetarian","vegetarian"]].map(([l,v]) => `<button type="button" class="chip" data-mq="${v}">${l}</button>`).join("")}<button type="button" class="chip hot" data-mrand>Surprise me</button></div></section>
       ${q ? `<section class="card"><h3>In LifeOn</h3>${local.length ? `<div class="list">${local.map(r => row(r, RECIPES.includes(r) ? `data-rcp="${esc(r.id)}"` : `data-rsv="${esc(r.id)}"`)).join("")}</div>` : `<p class="small muted">No recipe in LifeOn for “${esc(q)}”.</p>`}</section>
-      ${window.claude && window.claude.use ? "" : "<!--noai-->"}<section class="card" ${window.claude && window.claude.use ? "" : "hidden"}><h3>New ideas with AI</h3>${ai === "loading" ? `<p class="small muted">Writing recipes…</p>` : Array.isArray(ai) && state.aiRecQ === q ? `<div class="list">${ai.map((r,i) => row(r, `data-rai="${i}"`)).join("")}</div>` : ai === "na" ? `<p class="small muted">AI recipes work when LifeOn is opened in Claude.</p>` : ai === "error" ? `<p class="small muted">Couldn't create recipes right now. Try again later.</p>` : `<button class="ghost small" data-airec style="align-self:flex-start">${ICON.spark} Create recipes with “${esc(q)}”</button>`}</section>` : ""}
+      <section class="card" ${window.claude && window.claude.use ? "" : "hidden"}><h3>New ideas with AI</h3>${ai === "loading" ? `<p class="small muted">Writing recipes…</p>` : Array.isArray(ai) && state.aiRecQ === q ? `<div class="list">${ai.map((r,i) => row(r, `data-rai="${i}"`)).join("")}</div>` : ai === "na" ? `<p class="small muted">AI recipes work when LifeOn is opened in Claude.</p>` : ai === "error" ? `<p class="small muted">Couldn't create recipes right now. Try again later.</p>` : `<button class="ghost small" data-airec style="align-self:flex-start">${ICON.spark} Create recipes with “${esc(q)}”</button>`}</section>` : ""}
       <section class="card"><h3>Search the web</h3><div class="chips">${[...mine, ...gen].map(link).join("")}</div>${others.length ? `<details><summary class="small muted" style="cursor:pointer">More sites</summary><div class="chips" style="margin-top:8px">${others.map(link).join("")}</div></details>` : ""}</section>
       ${mm.saved.length ? `<section class="card"><h3>Saved recipes</h3><div class="list">${mm.saved.map(m => m.ing ? row(m, `data-rsv="${esc(m.id)}"`) : `<button class="pickrow" data-meal="${esc(m.id)}">${m.thumb ? `<img src="${esc(m.thumb)}/preview" alt="" width="44" height="44" style="border-radius:10px;object-fit:cover">` : `<span class="ico">${ICON.food}</span>`}<span class="t" style="font-weight:700">${esc(m.name)}</span></button>`).join("")}</div></section>` : ""}`; }
   if (t==="week") { const days = DAYS; const opts = [["",""], ...RECIPES.map(r => ["b:"+r.id, r.name]), ...mm.saved.map(m => ["m:"+m.id, m.name])];
@@ -4226,7 +4361,6 @@ checkInterrupted();
 })();
 </script>
 <script>
-// Offline support + automatic updates (version 202612021420)
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("../sw.js", {scope:"../"}).catch(function(){});
   var reloaded = false;
