@@ -275,6 +275,41 @@ button.teal{background:var(--plum)!important;color:#fff!important}
 .rc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.12) 100%);z-index:0;pointer-events:none}
 .ci{position:relative;overflow:hidden}
 .rc-badge,.rc-rate,.rc-logo{z-index:2}
+.rc-badge.hk{background:#2B2238;color:#fff}
+.rc-tag{font-size:12.5px;color:#8E3D62;font-weight:700;line-height:1.3}
+.flow.pl{background:var(--bg)}
+.flow.pl > .in{gap:16px}
+.pl-hero{position:relative;height:270px;flex:none;width:100%;max-width:460px;margin:0 auto;overflow:hidden;background:#E9DCD4}
+.flow.pl{flex-direction:column;align-items:center;justify-content:flex-start}
+.pl-hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 35%,rgba(0,0,0,.65))}
+.pl-back{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:2;width:42px;height:42px;border-radius:50%;padding:0;background:#fff;color:#2B2238;font-size:26px;line-height:1}
+.pl-rate{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:14px;z-index:2;background:#fff;color:#2B2238;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.pl-rate small{font-weight:600;color:#7D7189}
+.pl-title{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff}
+.pl-title h1{font-size:30px;font-weight:800;line-height:1.05}
+.pl-title p{font-size:14px;opacity:.9;margin-top:4px}
+.pl-open{background:#DDF4EA;color:#1F7A58;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.pl-closed{background:#FBE3E3;color:#A33;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.pl-soc{background:#FFF3C4;color:#5A4300;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.pl-tagline{font-family:var(--display);font-size:20px;font-weight:700;line-height:1.25}
+.pl-perks{display:flex;flex-wrap:wrap;gap:8px}
+.pl-perks span{background:var(--surface);box-shadow:var(--shadow);border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700}
+.pl-offers{display:flex;flex-direction:column;gap:10px}
+.pl-offer{display:grid;grid-template-columns:96px 1fr;gap:12px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;align-items:stretch}
+.pl-offer.focus{box-shadow:0 0 0 3px var(--plum),var(--shadow)}
+.pl-oimg{position:relative;min-height:96px;background:#F1E6DF}
+.pl-oimg .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl-obody{display:flex;flex-direction:column;gap:2px;padding:12px 12px 12px 0}
+.mi{flex:none;width:140px;display:flex;flex-direction:column;gap:3px;scroll-snap-align:start}
+.mi-img{position:relative;height:110px;border-radius:18px;overflow:hidden;background:#F1E6DF;margin-bottom:4px}
+.mi-img .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mi b{font-size:14px;line-height:1.2}.mi span{font-size:13px;color:var(--muted);font-weight:700}
+.mn-sec{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.mn-sec h3{font-size:15px;color:#8E3D62}
+.mn-row{display:flex;align-items:baseline;gap:8px;font-size:14.5px}
+.mn-row i{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-3px)}
+.mn-row b{font-variant-numeric:tabular-nums}
 .rc-logo{bottom:10px!important;border:2px solid #fff}
 .rc-body{padding-top:12px!important}
 .emo{font-size:24px;line-height:1}
@@ -1054,6 +1089,88 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script>
 // [it, es, fr, de]
 const T = {
+"Top rated":["I più votati", "Mejor valorado", "Les mieux notés", "Top bewertet"],
+"Popular":["Popolare", "Popular", "Populaire", "Beliebt"],
+"New on LifeOn":["Nuovo su LifeOn", "Nuevo en LifeOn", "Nouveau sur LifeOn", "Neu bei LifeOn"],
+"LifeOn rewards here":["Premi LifeOn qui", "Recompensas LifeOn aquí", "Récompenses LifeOn ici", "LifeOn-Belohnungen hier"],
+"Popular here":["I più amati qui", "Lo más pedido", "Les favoris", "Beliebt hier"],
+"Menu":["Menu", "Carta", "Carte", "Karte"],
+"Events here":["Eventi qui", "Eventos aquí", "Événements ici", "Events hier"],
+"Check in · +30":["Check-in · +30", "Check-in · +30", "Check-in · +30", "Einchecken · +30"],
+"Your page":["La tua pagina", "Tu página", "Ta page", "Deine Seite"],
+"Your page on LifeOn":["La tua pagina su LifeOn", "Tu página en LifeOn", "Ta page sur LifeOn", "Deine Seite bei LifeOn"],
+"Preview":["Anteprima", "Vista previa", "Aperçu", "Vorschau"],
+"This is what convinces people to choose you instead of the place next door.":["È ciò che convince le persone a scegliere te invece del locale accanto.", "Es lo que convence a la gente para elegirte a ti y no al de al lado.", "C'est ce qui pousse les gens à te choisir plutôt que le voisin.", "Das überzeugt Leute, dich statt des Nachbarn zu wählen."],
+"One line that makes people come":["Una frase che fa venire voglia di venire", "Una frase que haga venir a la gente", "Une phrase qui donne envie de venir", "Ein Satz, der Lust macht"],
+"Why choose you (comma separated)":["Perché scegliere te (separati da virgola)", "Por qué elegirte (separado por comas)", "Pourquoi te choisir (séparés par des virgules)", "Warum du (durch Komma getrennt)"],
+"Opens":["Apre", "Abre", "Ouvre", "Öffnet"],
+"Closes":["Chiude", "Cierra", "Ferme", "Schließt"],
+"Cover photo (link to your photo)":["Foto di copertina (link alla tua foto)", "Foto de portada (enlace)", "Photo de couverture (lien)", "Titelbild (Link)"],
+"Menu: one line per item, \"Section | Item | Price\"":["Menu: una riga per prodotto, \"Sezione | Prodotto | Prezzo\"", "Carta: una línea por producto, \"Sección | Producto | Precio\"", "Carte : une ligne par produit, « Rubrique | Produit | Prix »", "Karte: eine Zeile pro Artikel, „Bereich | Artikel | Preis“"],
+"Save page":["Salva pagina", "Guardar página", "Enregistrer la page", "Seite speichern"],
+"Page saved":["Pagina salvata", "Página guardada", "Page enregistrée", "Seite gespeichert"],
+"Easy":["Facile", "Fácil", "Facile", "Leicht"],
+"Medium":["Medio", "Medio", "Moyen", "Mittel"],
+"Hard":["Difficile", "Difícil", "Difficile", "Schwer"],
+"Out of lives.":["Vite finite.", "Sin vidas.", "Plus de vies.", "Keine Leben mehr."],
+"Want your apps back?":["Rivuoi le tue app?", "¿Quieres tus apps?", "Tu veux tes applis ?", "Apps zurück?"],
+"Earn it.":["Guadagnatelo.", "Gánatelo.", "Mérite-le.", "Verdien es dir."],
+"Solve 3 brain challenges in a row. Every mistake costs a life and makes the next challenges harder. No lives left? One comes back every 10 minutes.":["Risolvi 3 sfide di logica di fila. Ogni errore costa una vita e rende le sfide successive più difficili. Vite finite? Ne torna una ogni 10 minuti.", "Resuelve 3 retos seguidos. Cada error cuesta una vida y hace los siguientes más difíciles. ¿Sin vidas? Vuelve una cada 10 minutos.", "Réussis 3 défis d'affilée. Chaque erreur coûte une vie et rend les suivants plus durs. Plus de vies ? Une revient toutes les 10 minutes.", "Löse 3 Rätsel hintereinander. Jeder Fehler kostet ein Leben und macht die nächsten schwerer. Keine Leben? Alle 10 Minuten kommt eins zurück."],
+"Your apps stay locked. One life comes back every 10 minutes. Next life in":["Le app restano bloccate. Torna una vita ogni 10 minuti. Prossima vita tra", "Tus apps siguen bloqueadas. Vuelve una vida cada 10 minutos. Próxima vida en", "Tes applis restent bloquées. Une vie revient toutes les 10 minutes. Prochaine vie dans", "Deine Apps bleiben gesperrt. Alle 10 Minuten kommt ein Leben zurück. Nächstes Leben in"],
+"If you unlock, the session ends with no points.":["Se sblocchi, la sessione finisce senza punti.", "Si desbloqueas, la sesión termina sin puntos.", "Si tu débloques, la séance se termine sans points.", "Wenn du entsperrst, endet die Session ohne Punkte."],
+"Start the challenges":["Inizia le sfide", "Empezar retos", "Commencer les défis", "Rätsel starten"],
+"Keep going":["Continuo la sessione", "Sigo", "Je continue", "Weitermachen"],
+"Back to my session":["Torna alla sessione", "Volver a mi sesión", "Retour à ma séance", "Zurück zur Session"],
+"Mental maths":["Calcolo mentale", "Cálculo mental", "Calcul mental", "Kopfrechnen"],
+"Next number":["Numero successivo", "Siguiente número", "Nombre suivant", "Nächste Zahl"],
+"Memory":["Memoria", "Memoria", "Mémoire", "Gedächtnis"],
+"Give up and keep going":["Lascia stare e continua", "Me rindo y sigo", "J'abandonne et je continue", "Aufgeben und weitermachen"],
+"Your session is still running. Good moment to get back to it.":["La sessione è ancora attiva. Buon momento per tornarci.", "Tu sesión sigue activa. Buen momento para volver.", "Ta séance continue. C'est le moment d'y retourner.", "Deine Session läuft noch. Guter Moment, zurückzukehren."],
+"Specialty coffee and pastries baked every morning":["Caffè specialty e dolci sfornati ogni mattina", "Café de especialidad y bollería horneada cada mañana", "Café de spécialité et viennoiseries du matin", "Spezialitätenkaffee und täglich frisches Gebäck"],
+"Small classes, friendly coaches, open until 23:00":["Classi piccole, coach simpatici, aperto fino alle 23", "Clases pequeñas, entrenadores cercanos, abierto hasta las 23", "Petits groupes, coachs sympas, ouvert jusqu'à 23 h", "Kleine Kurse, nette Coaches, bis 23 Uhr offen"],
+"Running specialists: free gait analysis and group runs":["Specialisti della corsa: analisi del passo gratis e corse di gruppo", "Especialistas en running: análisis de pisada gratis y quedadas", "Spécialistes running : analyse de foulée offerte et sorties en groupe", "Laufexperten: kostenlose Laufanalyse und Gruppenläufe"],
+"Study café: silent room, fast Wi-Fi, sockets at every table":["Study café: aula silenziosa, Wi-Fi veloce, prese a ogni tavolo", "Study café: sala en silencio, Wi-Fi rápido, enchufes en cada mesa", "Café d'étude : salle silencieuse, Wi-Fi rapide, prises partout", "Lerncafé: stiller Raum, schnelles WLAN, Steckdosen überall"],
+"Fresh pasta made every morning, pizza from the wood oven":["Pasta fresca fatta ogni mattina, pizza nel forno a legna", "Pasta fresca cada mañana, pizza al horno de leña", "Pâtes fraîches chaque matin, pizza au feu de bois", "Frische Pasta jeden Morgen, Pizza aus dem Holzofen"],
+"Independent bookshop with a reading corner and book club":["Libreria indipendente con angolo lettura e club del libro", "Librería independiente con rincón de lectura y club de lectura", "Librairie indépendante avec coin lecture et club de lecture", "Unabhängige Buchhandlung mit Leseecke und Buchclub"],
+"Neighbourhood bar with aperitivo on the terrace":["Bar di quartiere con aperitivo in terrazza", "Bar de barrio con aperitivo en la terraza", "Bar de quartier avec apéritif en terrasse", "Nachbarschaftsbar mit Aperitivo auf der Terrasse"],
+"☕ Specialty coffee":["☕ Caffè specialty", "☕ Café de especialidad", "☕ Café de spécialité", "☕ Spezialitätenkaffee"],
+"🥐 Baked daily":["🥐 Sfornato ogni giorno", "🥐 Horneado cada día", "🥐 Fait maison chaque jour", "🥐 Täglich frisch"],
+"📶 Free Wi-Fi":["📶 Wi-Fi gratis", "📶 Wi-Fi gratis", "📶 Wi-Fi gratuit", "📶 Gratis-WLAN"],
+"🌿 Quiet in the afternoon":["🌿 Tranquillo al pomeriggio", "🌿 Tranquilo por la tarde", "🌿 Calme l'après-midi", "🌿 Ruhig am Nachmittag"],
+"🏋️ Open 6:00–23:00":["🏋️ Aperto 6:00–23:00", "🏋️ Abierto 6:00–23:00", "🏋️ Ouvert 6h–23h", "🏋️ Offen 6–23 Uhr"],
+"👥 Max 12 per class":["👥 Max 12 per classe", "👥 Máx. 12 por clase", "👥 12 max par cours", "👥 Max. 12 pro Kurs"],
+"🚿 Showers & lockers":["🚿 Docce e armadietti", "🚿 Duchas y taquillas", "🚿 Douches et casiers", "🚿 Duschen & Spinde"],
+"🅿️ Free parking":["🅿️ Parcheggio gratis", "🅿️ Parking gratis", "🅿️ Parking gratuit", "🅿️ Gratis parken"],
+"👟 Free gait analysis":["👟 Analisi del passo gratis", "👟 Análisis de pisada gratis", "👟 Analyse de foulée offerte", "👟 Gratis-Laufanalyse"],
+"🏃 Group run every Saturday":["🏃 Corsa di gruppo ogni sabato", "🏃 Quedada cada sábado", "🏃 Sortie en groupe le samedi", "🏃 Gruppenlauf jeden Samstag"],
+"🔄 30-day returns":["🔄 Reso entro 30 giorni", "🔄 Devolución en 30 días", "🔄 Retours sous 30 jours", "🔄 30 Tage Rückgabe"],
+"🔌 Sockets everywhere":["🔌 Prese ovunque", "🔌 Enchufes por todas partes", "🔌 Prises partout", "🔌 Steckdosen überall"],
+"🤫 Silent room":["🤫 Aula silenziosa", "🤫 Sala en silencio", "🤫 Salle silencieuse", "🤫 Stiller Raum"],
+"📶 Fast Wi-Fi":["📶 Wi-Fi veloce", "📶 Wi-Fi rápido", "📶 Wi-Fi rapide", "📶 Schnelles WLAN"],
+"☕ Filter coffee refills":["☕ Refill di caffè filtro", "☕ Recargas de café", "☕ Café filtre à volonté", "☕ Filterkaffee-Refills"],
+"🍝 Fresh pasta daily":["🍝 Pasta fresca ogni giorno", "🍝 Pasta fresca diaria", "🍝 Pâtes fraîches du jour", "🍝 Täglich frische Pasta"],
+"🔥 Wood-fired pizza":["🔥 Pizza nel forno a legna", "🔥 Pizza al horno de leña", "🔥 Pizza au feu de bois", "🔥 Holzofenpizza"],
+"🌱 Vegetarian options":["🌱 Opzioni vegetariane", "🌱 Opciones vegetarianas", "🌱 Options végétariennes", "🌱 Vegetarische Optionen"],
+"🪑 Outdoor tables":["🪑 Tavoli all'aperto", "🪑 Mesas fuera", "🪑 Tables en terrasse", "🪑 Tische draußen"],
+"📚 Reading corner":["📚 Angolo lettura", "📚 Rincón de lectura", "📚 Coin lecture", "📚 Leseecke"],
+"☕ Tea while you browse":["☕ Tè mentre sfogli", "☕ Té mientras miras", "☕ Thé pendant que tu feuillettes", "☕ Tee beim Stöbern"],
+"🗓️ Monthly book club":["🗓️ Club del libro mensile", "🗓️ Club de lectura mensual", "🗓️ Club de lecture mensuel", "🗓️ Monatlicher Buchclub"],
+"🍹 Aperitivo 18–21":["🍹 Aperitivo 18–21", "🍹 Aperitivo 18–21", "🍹 Apéro 18h–21h", "🍹 Aperitivo 18–21"],
+"☀️ Outdoor terrace":["☀️ Terrazza all'aperto", "☀️ Terraza", "☀️ Terrasse", "☀️ Terrasse"],
+"🥪 Fresh sandwiches":["🥪 Panini freschi", "🥪 Bocadillos frescos", "🥪 Sandwichs frais", "🥪 Frische Sandwiches"],
+"Coffee":["Caffetteria", "Café", "Café", "Kaffee"],
+"Pastries":["Dolci", "Bollería", "Viennoiseries", "Gebäck"],
+"Brunch":["Brunch", "Brunch", "Brunch", "Brunch"],
+"Memberships":["Abbonamenti", "Abonos", "Abonnements", "Mitgliedschaften"],
+"Classes":["Corsi", "Clases", "Cours", "Kurse"],
+"Drinks & snacks":["Bevande e snack", "Bebidas y snacks", "Boissons et snacks", "Getränke & Snacks"],
+"Light & sweet":["Leggero e dolce", "Ligero y dulce", "Léger et sucré", "Leicht & süß"],
+"Bar":["Bar", "Bar", "Bar", "Bar"],
+"2 pizzas for the price of 1 at lunch":["2 pizze al prezzo di 1 a pranzo", "2 pizzas por el precio de 1 al mediodía", "2 pizzas pour le prix d'1 le midi", "2 Pizzen zum Preis von 1 mittags"],
+"−15% on lunch, Mon–Fri":["−15% sul pranzo, lun–ven", "−15% en la comida, lun–vie", "−15 % le midi, lun–ven", "−15 % aufs Mittagessen, Mo–Fr"],
+"−10% on any book":["−10% su qualsiasi libro", "−10% en cualquier libro", "−10 % sur tous les livres", "−10 % auf jedes Buch"],
+"Book club night":["Serata del club del libro", "Noche del club de lectura", "Soirée club de lecture", "Buchclub-Abend"],
+"−10% on the book of the month":["−10% sul libro del mese", "−10% en el libro del mes", "−10 % sur le livre du mois", "−10 % aufs Buch des Monats"],
 "You're going":["Partecipi", "Vas", "Tu y vas", "Du bist dabei"],
 "Waiting for OK":["In attesa di conferma", "Esperando confirmación", "En attente", "Wartet auf OK"],
 "Manage":["Gestisci", "Gestionar", "Gérer", "Verwalten"],
@@ -1690,11 +1807,53 @@ const PATS = [
  [/^(.+) · (\d+) pts$/, m => { const t = tr1(m[1]); return t ? [`${t} · ${m[2]} pt`,`${t} · ${m[2]} pts`,`${t} · ${m[2]} pts`,`${t} · ${m[2]} Pkt.`] : null; }],
  [/^(.+) \| (.+)$/, m => { const a = trText(m[1]), b = trText(m[2]); return (a!==m[1]||b!==m[2]) ? [0,1,2,3].map(() => a + " | " + b) : null; }],
  [/^(\d+) spots left$/, m => [`${m[1]} posti liberi`,`Quedan ${m[1]} plazas`,`Plus que ${m[1]} places`,`Noch ${m[1]} Plätze`]],
+ [/^Open now · until (.+)$/, m => [`Aperto ora · fino alle ${m[1]}`,`Abierto ahora · hasta las ${m[1]}`,`Ouvert · jusqu'à ${m[1]}`,`Jetzt offen · bis ${m[1]}`]],
+ [/^Closed · opens (.+)$/, m => [`Chiuso · apre alle ${m[1]}`,`Cerrado · abre a las ${m[1]}`,`Fermé · ouvre à ${m[1]}`,`Geschlossen · öffnet ${m[1]}`]],
+ [/^🔥 (\d+) LifeOn visits this week$/, m => [`🔥 ${m[1]} visite LifeOn questa settimana`,`🔥 ${m[1]} visitas LifeOn esta semana`,`🔥 ${m[1]} visites LifeOn cette semaine`,`🔥 ${m[1]} LifeOn-Besuche diese Woche`]],
+ [/^Level now: (\w+) · (\d+)s per challenge$/, m => { const l = tr1(m[1])||m[1]; return [`Livello attuale: ${l} · ${m[2]}s per sfida`,`Nivel: ${l} · ${m[2]}s por reto`,`Niveau : ${l} · ${m[2]} s par défi`,`Stufe: ${l} · ${m[2]}s pro Rätsel`]; }],
+ [/^Memorise it\. It disappears in ([\d.]+) seconds\.$/, m => [`Memorizzalo. Sparisce tra ${m[1]} secondi.`,`Memorízalo. Desaparece en ${m[1]} segundos.`,`Mémorise-le. Il disparaît dans ${m[1]} secondes.`,`Merk es dir. Es verschwindet in ${m[1]} Sekunden.`]],
+ [/^(.+) You lost a life\. Level: (\w+)\.$/, m => { const l = tr1(m[2])||m[2]; const first = trText(m[1]); return [`${first} Hai perso una vita. Livello: ${l}.`,`${first} Has perdido una vida. Nivel: ${l}.`,`${first} Tu as perdu une vie. Niveau : ${l}.`,`${first} Ein Leben weg. Stufe: ${l}.`]; }],
+ [/^Wrong: it was (.+)\.$/, m => [`Sbagliato: era ${m[1]}.`,`Incorrecto: era ${m[1]}.`,`Faux : c'était ${m[1]}.`,`Falsch: es war ${m[1]}.`]],
+ [/^Time's up\.$/, m => ["Tempo scaduto.","Se acabó el tiempo.","Temps écoulé.","Zeit abgelaufen."]],
+ [/^Correct\. (\d) to go\.$/, m => [`Giusto. Ne mancano ${m[1]}.`,`Correcto. Quedan ${m[1]}.`,`Correct. Encore ${m[1]}.`,`Richtig. Noch ${m[1]}.`]],
+ [/^(.+) \| (.+) \| (.+)$/, m => null],
  [/^Saved: (.+)$/, m => [`Salvata: ${m[1]}`,`Guardada: ${m[1]}`,`Enregistrée : ${m[1]}`,`Gespeichert: ${m[1]}`]],
  [/^(\d+) min$/, m => null]
 ];
 
 const TIT = {
+"Open gym, monthly":"Sala pesi, mensile",
+"10-class pack":"Pacchetto 10 lezioni",
+"Student monthly":"Mensile studenti",
+"Personal training":"Personal training",
+"Road running shoes":"Scarpe da corsa su strada",
+"Trail shoes":"Scarpe da trail",
+"Insulated bottle":"Borraccia termica",
+"Technical t-shirt":"Maglia tecnica",
+"Day pass with desk":"Ingresso giornaliero con scrivania",
+"Half day":"Mezza giornata",
+"Fruit smoothie":"Frullato di frutta",
+"Filter coffee":"Caffè filtro",
+"Pasta salad":"Insalata di pasta",
+"Vegetarian":"Vegetariana",
+"Mixed salad":"Insalata mista",
+"Gourmet burger":"Burger gourmet",
+"Gelato":"Gelato",
+"Novels, new releases":"Romanzi, novità",
+"Study guides":"Guide allo studio",
+"Gift card":"Carta regalo",
+"Cappuccino & brioche":"Cappuccino e brioche",
+"Craft beer":"Birra artigianale",
+"Cocktail of the day":"Cocktail del giorno",
+"Toasted sandwich":"Toast",
+"Doughnut":"Ciambella",
+"Tea selection":"Selezione di tè",
+"Blueberry muffin":"Muffin ai mirtilli",
+"Chocolate cake":"Torta al cioccolato",
+"Pancakes with fruit":"Pancake con frutta",
+"Croissant":"Cornetto",
+"Popular":"Popolari",
+"Food":"Cucina",
 "Tap the plan you want. Everything below adapts to it, and you can change it any time.":"Tocca il piano che vuoi. Tutto si adatta e puoi cambiarlo quando vuoi.",
 "/ month":"/ mese",
 "Try LifeOn with no monthly cost.":"Prova LifeOn senza costi mensili.",
@@ -2228,7 +2387,7 @@ function avatar(name){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#B9A7FF"/><text x="32" y="41" font-family="Arial" font-size="24" font-weight="700" fill="#241B3D" text-anchor="middle">${esc(ini)}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
-const DEMO_KEY = "lifeon-sample-v12", BANNER_KEY = "lifeon-banner-off";
+const DEMO_KEY = "lifeon-sample-v13", BANNER_KEY = "lifeon-banner-off";
 const MODE_KEY = "lifeon-mode", LOCAL_KEY = "lifeon-local-v1", CAL_KEY = "lifeon-calendar";
 const getMode = () => { try { return localStorage.getItem(MODE_KEY) || "local"; } catch(e){ return "local"; } };
 function setMode(m){ try { localStorage.setItem(MODE_KEY, m); } catch(e){} }
@@ -2248,7 +2407,31 @@ async function makeDemo(){
     "demo-3": {profile:"free", baseline:200, town:"Rescaldina", blocked:["YouTube","Games"], joined:dkey(now-9*D), sessions:[sess(1,60,"solo",{kind:"evening"}), sess(2,50,"solo")], checkins:[{at:now-2*D, venueId:me},{at:now-5*D, venueId:me}], free:{}, coupons:[]}
   };
   const names = {[me]:"Sofia", "demo-1":"Giulia R.", "demo-2":"Marco B.", "demo-3":"Sara M."};
-  const RATE = {"Caffè Aurora":4.6, "Officina Fitness":4.8, "RunUp Sport":4.4, "Studio Lounge":4.7, "Caffè del Borgo":4.5};
+
+  const EXTRA = {
+    d1:{cover:"cafe5", tagline:"Specialty coffee and pastries baked every morning", perks:["☕ Specialty coffee","🥐 Baked daily","📶 Free Wi-Fi","🌿 Quiet in the afternoon"], reviews:212, hours:["07:00","19:30"], weekVisits:31,
+        ophoto:{k1:"cookie", k2:"brunch", k3:"juice"}, aphoto:{a1:"cafe1"},
+        menu:[["Coffee",[["Espresso","€1.20","espresso"],["Cappuccino","€1.60","cappuccino"],["Matcha latte","€3.50","matcha"],["Tea selection","€2.50","tea"]]],["Pastries",[["Croissant","€1.40","croissant"],["Blueberry muffin","€2.50","muffin"],["Chocolate cake","€3.80","cake"]]],["Brunch",[["Avocado toast","€7.50","avotoast"],["Pancakes with fruit","€6.50","pancakes"]]]]},
+    d2:{cover:"gym3", tagline:"Small classes, friendly coaches, open until 23:00", perks:["🏋️ Open 6:00–23:00","👥 Max 12 per class","🚿 Showers & lockers","🅿️ Free parking"], reviews:96, hours:["06:00","23:00"], weekVisits:24,
+        ophoto:{k1:"fitness", k2:"gym4"}, aphoto:{a1:"yoga", a2:"football"},
+        menu:[["Memberships",[["Open gym, monthly","€39","weights"],["10-class pack","€90"],["Student monthly","€32"]]],["Classes",[["Pilates","€12","pilates"],["Boxing","€12","boxing"],["Spinning","€10","spinning"],["Kettlebell HIIT","€10","kettlebell"],["Personal training","€35","pt"]]]]},
+    d4:{cover:"shop1", tagline:"Running specialists: free gait analysis and group runs", perks:["👟 Free gait analysis","🏃 Group run every Saturday","🔄 30-day returns"], reviews:58, hours:["09:30","19:30"], weekVisits:9,
+        ophoto:{k1:"shoe2"}, aphoto:{a1:"run"},
+        menu:[["Popular",[["Road running shoes","€89","shoe1"],["Trail shoes","€109","shoe3"],["Insulated bottle","€15","bottle"],["Technical t-shirt","€25"]]]]},
+    d3:{cover:"laptopcafe", tagline:"Study café: silent room, fast Wi-Fi, sockets at every table", perks:["🔌 Sockets everywhere","🤫 Silent room","📶 Fast Wi-Fi","☕ Filter coffee refills"], reviews:143, hours:["08:00","22:00"], weekVisits:42,
+        ophoto:{k1:"lib2", k2:"cafe6"}, aphoto:{a1:"lib3", a2:"boardgame"},
+        menu:[["Study",[["Day pass with desk","€6","desk1"],["Half day","€4"]]],["Drinks & snacks",[["Bubble tea","€4.50","bubbletea"],["Fruit smoothie","€4","smoothie"],["Bagel","€4.50","bagel"],["Filter coffee","€2"]]]]},
+    d5:{cover:"rest6", tagline:"Fresh pasta made every morning, pizza from the wood oven", perks:["🍝 Fresh pasta daily","🔥 Wood-fired pizza","🌱 Vegetarian options","🪑 Outdoor tables"], reviews:310, hours:["12:00","23:00"], weekVisits:18,
+        ophoto:{k1:"pizza2", k2:"rest4"},
+        menu:[["Pasta",[["Tagliatelle al ragù","€11","pasta"],["Pasta salad","€9","pasta2"]]],["Pizza",[["Margherita","€7","pizza"],["Diavola","€8.50"],["Vegetarian","€9"]]],["Light & sweet",[["Mixed salad","€8","salad"],["Gourmet burger","€13","burger"],["Gelato","€4","icecream"]]]]},
+    d6:{cover:"bookshop", tagline:"Independent bookshop with a reading corner and book club", perks:["📚 Reading corner","☕ Tea while you browse","🗓️ Monthly book club"], reviews:41, hours:["09:00","19:30"], weekVisits:7,
+        ophoto:{k1:"lib1"}, aphoto:{a1:"wine"},
+        menu:[["Popular",[["Novels, new releases","from €12"],["Study guides","from €9"],["Gift card","€20"]]]]},
+    me:{cover:"cafe3", tagline:"Neighbourhood bar with aperitivo on the terrace", perks:["🍹 Aperitivo 18–21","☀️ Outdoor terrace","🥪 Fresh sandwiches"], reviews:87, hours:["06:30","22:00"], weekVisits:12,
+        ophoto:{k1:"latte"},
+        menu:[["Bar",[["Cappuccino & brioche","€2.80","coffee"],["Spritz","€5","spritz"],["Craft beer","€4.50","beer"],["Cocktail of the day","€7","cocktail"]]],["Food",[["Toasted sandwich","€4.50","sandwich"],["Tiramisù","€4","tiramisu"],["Waffle","€4","waffle"],["Doughnut","€2","donut"]]]]}
+  };
+  const RATE = {"Trattoria Il Portico":4.5, "Pagina 42":4.9, "Caffè Aurora":4.6, "Officina Fitness":4.8, "RunUp Sport":4.4, "Studio Lounge":4.7, "Caffè del Borgo":4.5};
   const shop = (name, kind, town, code, offers, activities, extra={}) => ({name, kind, town, rating:RATE[name], address:"Via Roma 12", piva:"00000000000", ateco:"56.30.00", contact:"example", avgTicket:6, codeHash: code, owner:"team", example:false, createdAt:now-30*D, offers, activities, redeemed:[], ...extra});
   const merchants = {
     d1: shop("Caffè Aurora","cafe","Castellanza", await sha("CAFE24"),
@@ -2269,12 +2452,19 @@ async function makeDemo(){
        k2:{title:"Buy a drink, the refill is half price", tier:"small", cost:100, costToYou:0.4, budgetWeek:20, offPeak:true, days:[0,1,2,3,4], from:"14:00", to:"19:00", active:true, createdAt:now-5e5}},
       {a1:{title:"Silent study room, exam week", type:"study", date:ex(1), time:"14:00", note:"Phones in a box at the door.", deal:"Table reserved for LifeOn users", audience:"study", active:true},
        a2:{title:"After-work board games", type:"event", date:ex(4), time:"19:00", note:"Meet new people, no phones on the table.", deal:"2 drinks for the price of 1", audience:"work", active:true}}),
+    d5: shop("Trattoria Il Portico","food","Legnano", await sha("PASTA9"),
+      {k1:{title:"2 pizzas for the price of 1 at lunch", tier:"discount", cost:300, costToYou:4, budgetWeek:6, offPeak:true, days:[0,1,2,3,4], from:"12:00", to:"14:30", active:true, createdAt:now-4e5},
+       k2:{title:"−15% on lunch, Mon–Fri", tier:"small", cost:100, costToYou:1.5, budgetWeek:15, offPeak:true, days:[0,1,2,3,4], from:"12:00", to:"14:30", active:true, createdAt:now-3e5}}, {}),
+    d6: shop("Pagina 42","culture","Castellanza", await sha("BOOK3"),
+      {k1:{title:"−10% on any book", tier:"discount", cost:300, costToYou:1.5, budgetWeek:10, offPeak:false, days:[], from:"", to:"", active:true, createdAt:now-2e5}},
+      {a1:{title:"Book club night", type:"event", date:ex(6), time:"20:30", note:"This month: a short novel. Tea and wine included.", deal:"−10% on the book of the month", audience:"all", active:true}}),
     [me]: {...shop("Caffè del Borgo","cafe","Castellanza", await sha("SHOP1"), {k1:{title:"Buy a coffee, get an extra shot free", tier:"small", cost:100, costToYou:0.25, budgetWeek:15, offPeak:true, days:[0,1,2,3,4], from:"15:00", to:"17:00", active:true, createdAt:now-4e5}}, {}, {redeemed:[{coupon:"cS1", player:"demo-1", at:now-4*D+H, offerKey:"k1", newCustomer:true, cost:0.25},{coupon:"cS2", player:"demo-3", at:now-2*D+H, offerKey:"k1", newCustomer:true, cost:0.25},{coupon:"cS3", player:"demo-2", at:now-3*D+H, offerKey:"k1", newCustomer:false, cost:0.25}]}), owner:me}
   };
-  Object.assign(merchants.d1, {lat:45.6105, lng:8.8936}); Object.assign(merchants.d2, {lat:45.5978, lng:8.9152}); Object.assign(merchants.d3, {lat:45.6117, lng:8.8503}); Object.assign(merchants.d4, {lat:45.5941, lng:8.9106}); Object.assign(merchants[me], {lat:45.6126, lng:8.8991});
+  Object.assign(merchants.d1, {lat:45.6105, lng:8.8936}); Object.assign(merchants.d2, {lat:45.5978, lng:8.9152}); Object.assign(merchants.d3, {lat:45.6117, lng:8.8503}); Object.assign(merchants.d4, {lat:45.5941, lng:8.9106}); Object.assign(merchants[me], {lat:45.6126, lng:8.8991}); Object.assign(merchants.d5, {lat:45.5953, lng:8.9143}); Object.assign(merchants.d6, {lat:45.6098, lng:8.8962});
+  for (const [k, x] of Object.entries(EXTRA)) Object.assign(merchants[k==="me" ? me : k], x);
   const sampleMe = players[me]; delete players[me];
-  const billing = { d1:{status:"approved", plan:"pro"}, d2:{status:"approved", plan:"pro"}, d3:{status:"approved", plan:"pro"}, d4:{status:"approved", plan:"starter"}, [me]:{status:"approved", plan:"starter"} };
-  const teamkeys = { d1:{code:"CAFE24"}, d2:{code:"GYM77"}, d3:{code:"STUDY5"}, d4:{code:"RUN10"} };
+  const billing = { d1:{status:"approved", plan:"pro"}, d2:{status:"approved", plan:"pro"}, d3:{status:"approved", plan:"pro"}, d4:{status:"approved", plan:"starter"}, d5:{status:"approved", plan:"pro"}, d6:{status:"approved", plan:"starter"}, [me]:{status:"approved", plan:"starter"} };
+  const teamkeys = { d1:{code:"CAFE24"}, d2:{code:"GYM77"}, d3:{code:"STUDY5"}, d4:{code:"RUN10"}, d5:{code:"PASTA9"}, d6:{code:"BOOK3"} };
   const groups = { DEMO42:{name:"Finance study group", members:[me,"demo-1","demo-2","demo-3"], createdBy:me, createdAt:now-9*D, plans:[{by:"demo-1", text:"Studying at Studio Lounge from 15:00. Who's in?", at: now-40*60e3}]} };
   const invites = {
     iv1:{by:"demo-1", title:"Corporate Finance revision, 2 hours", kind:"study", mid:"d3", town:"Busto Arsizio", date:ex(1), time:"15:00", max:4, approval:true, audience:"public", note:"Bring last year's exam, we'll do it together.", requests:[], going:["demo-1"], declined:[], createdAt:now-3*H},
@@ -2890,44 +3080,56 @@ function runFocus(el, f){
     const rm = $("#routeMap", el); if (rm) loadLeaflet().then(L => { const map = L.map(rm, {zoomControl:false, attributionControl:false}); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19}).addTo(map); const line = L.polyline(run.track.route, {color:"#FF8A7A", weight:5}).addTo(map); map.fitBounds(line.getBounds(), {padding:[20,20]}); }).catch(() => { rm.remove(); });
   }
 }
-function makePuzzle(){
-  const r = (a,b)=>a+Math.floor(Math.random()*(b-a+1)); const t = r(0,2);
-  if (t===0){ const a=r(12,29), b=r(3,9), c=r(10,60); return {kind:"Mental maths", q:a+" × "+b+" − "+c, a:String(a*b-c)}; }
-  if (t===1){ const s=r(2,9), d=r(3,8); return {kind:"Next number", q:[s, s+d, s+2*d+1, s+3*d+3].join(", ")+", ?", a:String(s+4*d+6), hint:"The gaps grow by 1 each time."}; }
-  const n = String(r(100000,999999)); return {kind:"Memory", q:n, a:n, memory:true};
+const LIVES_KEY = "lifeon-lives", LIFE_MS = 10*60e3;
+function livesState(){ let s; try { s = JSON.parse(localStorage.getItem(LIVES_KEY)||"null"); } catch(e){} if (!s || typeof s.lives!=="number") s = {lives:3, next:0};
+  while (s.lives < 3 && s.next && Date.now() >= s.next) { s.lives++; s.next = s.lives < 3 ? s.next + LIFE_MS : 0; }
+  return s; }
+function saveLives(s){ try { localStorage.setItem(LIVES_KEY, JSON.stringify(s)); } catch(e){} }
+function loseLife(){ const s = livesState(); if (s.lives === 3) s.next = Date.now() + LIFE_MS; s.lives = Math.max(0, s.lives-1); saveLives(s); return s; }
+const LEVELS = [{name:"Easy", time:25, mem:6, show:3000},{name:"Medium", time:20, mem:7, show:2500},{name:"Hard", time:15, mem:8, show:2000}];
+function makePuzzle(level){
+  const r = (a,b)=>a+Math.floor(Math.random()*(b-a+1)); const t = r(0,2); const L = LEVELS[level||0];
+  if (t===0){ if (level>=2){ const a=r(13,29), b=r(6,9), c=r(11,19), d=r(3,7); return {kind:"Mental maths", q:a+" × "+b+" + "+c+" × "+d, a:String(a*b+c*d)}; }
+    const a = level ? r(23,59) : r(12,29), b = level ? r(6,12) : r(3,9), c = level ? r(20,99) : r(10,60); return {kind:"Mental maths", q:a+" × "+b+" − "+c, a:String(a*b-c)}; }
+  if (t===1){ const s=r(2,9), d=r(3,8);
+    if (level>=2) { const seq=[s]; for (let i=1;i<5;i++) seq.push(seq[i-1]*2 - (i%2)); return {kind:"Next number", q:seq.slice(0,4).join(", ")+", ?", a:String(seq[4]), hint:"Double it, then alternate −1 and +0."}; }
+    if (level===1) return {kind:"Next number", q:[s, s+d, s+3*d, s+6*d].join(", ")+", ?", a:String(s+10*d), hint:"The gaps grow every time."};
+    return {kind:"Next number", q:[s, s+d, s+2*d+1, s+3*d+3].join(", ")+", ?", a:String(s+4*d+6), hint:"The gaps grow by 1 each time."}; }
+  let n = ""; for (let i=0;i<L.mem;i++) n += String(i===0 ? r(1,9) : r(0,9)); return {kind:"Memory", q:n, a:n, memory:true, show:L.show};
 }
 function openUnlock(onUnlock){
   const ov = flow("Unlock your apps", true); ov.style.zIndex = 30;
-  let lives=3, solved=0, cur=null, timer=null, left=0;
+  let lives=livesState().lives, solved=0, cur=null, timer=null, left=0; const lvl = () => Math.min(2, 3 - lives);
   const heart = on => `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.4C1.2 8.3 3.4 5 6.8 5c2 0 3.6 1.1 4.2 2.6h2C13.6 6.1 15.2 5 17.2 5c3.4 0 5.6 3.3 4.3 6.6C19.5 16.4 12 21 12 21z" fill="${on?"var(--accent)":"none"}" stroke="var(--accent)" stroke-width="1.8"/></svg>`;
   const close = () => { clearInterval(timer); ov.remove(); };
-  const wait = () => (unlock.strikes ? 10 : 5);
+  const wait = () => 10;
   const locked = () => {
     clearInterval(timer);
-    const draw = () => { if (!ov.isConnected) { clearInterval(timer); return; } const l = unlock.lockedUntil - Date.now(); if (l<=0) { clearInterval(timer); intro(); return; } const t=$("#lockLeft",ov); if (t) t.textContent = Math.floor(l/60e3)+":"+pad(Math.floor(l/1e3)%60); };
-    ov.innerHTML = `<div class="in" style="min-height:100%;justify-content:center;text-align:center"><h1 style="font-size:34px;line-height:1.05">Out of lives.</h1><p class="muted">Your apps stay locked. You can try again in</p><p style="font-family:var(--display);font-weight:800;font-size:56px;font-variant-numeric:tabular-nums" id="lockLeft">--:--</p><p class="muted small">Your session is still running. Good moment to get back to it.</p><button class="full" data-back>Back to my session</button></div>`;
+    const draw = () => { if (!ov.isConnected) { clearInterval(timer); return; } const s = livesState(); if (s.lives > 0) { clearInterval(timer); intro(); return; } const l = s.next - Date.now(); const t=$("#lockLeft",ov); if (t) t.textContent = Math.floor(l/60e3)+":"+pad(Math.floor(l/1e3)%60); };
+    ov.innerHTML = `<div class="in" style="min-height:100%;justify-content:center;text-align:center"><div class="row" style="gap:6px;justify-content:center">${[0,1,2].map(()=>heart(false)).join("")}</div><h1 style="font-size:34px;line-height:1.05">Out of lives.</h1><p class="muted">Your apps stay locked. One life comes back every 10 minutes. Next life in</p><p style="font-family:var(--display);font-weight:800;font-size:56px;font-variant-numeric:tabular-nums" id="lockLeft">--:--</p><p class="muted small">Your session is still running. Good moment to get back to it.</p><button class="full" data-back>Back to my session</button></div>`;
     $("[data-back]",ov).onclick = close; draw(); timer = setInterval(draw, 1000);
   };
   const intro = () => {
-    if (unlock.lockedUntil > Date.now()) return locked();
-    lives=3; solved=0;
-    ov.innerHTML = `<div class="in" style="min-height:100%;justify-content:center"><h1 style="font-size:36px;line-height:1.05">Want your apps back?<br><span style="color:var(--accent)">Earn it.</span></h1>
-      <p class="muted">Solve 3 brain challenges in a row. You have 3 lives and 25 seconds for each one. Lose all your lives and you wait ${wait()} minutes before trying again.</p>
+    const st0 = livesState(); if (st0.lives <= 0) return locked();
+    lives = st0.lives; solved=0;
+    ov.innerHTML = `<div class="in" style="min-height:100%;justify-content:center"><div class="row" style="gap:6px">${[0,1,2].map(i=>heart(i<lives)).join("")}</div><h1 style="font-size:36px;line-height:1.05">Want your apps back?<br><span style="color:var(--accent)">Earn it.</span></h1>
+      <p class="muted">Solve 3 brain challenges in a row. Every mistake costs a life and makes the next challenges harder. No lives left? One comes back every 10 minutes.</p>
+      <p class="small" style="font-weight:700">Level now: ${LEVELS[lvl()].name} · ${LEVELS[lvl()].time}s per challenge</p>
       <p class="muted small">If you unlock, the session ends with no points.</p>
       <button class="full" data-go>Start the challenges</button><button class="ghost full" data-back>Keep going</button></div>`;
     $("[data-go]",ov).onclick = () => next(); $("[data-back]",ov).onclick = close;
   };
   const next = (msg) => {
-    cur = makePuzzle(); left = 25; drawP(msg); clearInterval(timer);
+    cur = makePuzzle(lvl()); left = LEVELS[lvl()].time; drawP(msg); clearInterval(timer);
     timer = setInterval(()=>{ if (!ov.isConnected) { clearInterval(timer); return; } left--; const t=$("#pLeft",ov); if (t) t.textContent = left+"s"; if (left<=0) wrong("Time's up."); }, 1000);
-    if (cur.memory) { const mine = cur; setTimeout(()=>{ if (cur!==mine || !ov.isConnected) return; const q=$("#pQ",ov); if (q) q.textContent="• • • • • •"; const i=$("#pA",ov); if (i) { i.disabled=false; i.focus(); } }, 3000); }
+    if (cur.memory) { const mine = cur; setTimeout(()=>{ if (cur!==mine || !ov.isConnected) return; const q=$("#pQ",ov); if (q) q.textContent="• ".repeat(mine.a.length).trim(); const i=$("#pA",ov); if (i) { i.disabled=false; i.focus(); } }, cur.show||3000); }
   };
   const drawP = (msg) => {
     ov.innerHTML = `<div class="in" style="min-height:100%;justify-content:center">
-      <div class="row between"><div class="row" style="gap:4px" aria-label="${lives} lives left">${[0,1,2].map(i=>heart(i<lives)).join("")}</div><span class="muted small" style="font-weight:700">${solved}/3 solved · <span id="pLeft">${left}s</span></span></div>
+      <div class="row between"><div class="row" style="gap:4px" aria-label="${lives} lives left">${[0,1,2].map(i=>heart(i<lives)).join("")}</div><span class="muted small" style="font-weight:700">${LEVELS[lvl()].name} · ${solved}/3 · <span id="pLeft">${left}s</span></span></div>
       <div class="card" style="text-align:center;gap:8px"><p class="small muted" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase">${esc(cur.kind)}</p>
         <p id="pQ" style="font-family:var(--display);font-weight:800;font-size:${cur.memory?40:32}px;letter-spacing:${cur.memory?".12em":"0"};font-variant-numeric:tabular-nums">${esc(cur.q)}</p>
-        ${cur.memory?`<p class="small muted">Memorise it. It disappears in 3 seconds.</p>`:cur.hint?`<p class="small muted">${esc(cur.hint)}</p>`:""}</div>
+        ${cur.memory?`<p class="small muted">Memorise it. It disappears in ${(cur.show||3000)/1000} seconds.</p>`:cur.hint?`<p class="small muted">${esc(cur.hint)}</p>`:""}</div>
       ${msg?`<p style="text-align:center;font-weight:700;color:var(--accent)">${esc(msg)}</p>`:""}
       <form id="pForm" class="row"><input id="pA" inputmode="numeric" autocomplete="off" aria-label="Your answer" style="font-family:var(--mono);font-size:22px;text-align:center" ${cur.memory?"disabled":""}><button type="submit">Check</button></form>
       <button class="ghost full" data-back>Give up and keep going</button></div>`;
@@ -2936,7 +3138,7 @@ function openUnlock(onUnlock){
     const i=$("#pA",ov); if (i && !i.disabled) i.focus();
   };
   const right = () => { solved++; if (solved>=3) { close(); onUnlock(); return; } next("Correct. "+(3-solved)+" to go."); };
-  const wrong = (msg) => { lives--; if (lives<=0) { unlock.lockedUntil = Date.now() + wait()*60e3; unlock.strikes++; locked(); return; } next(msg+" You lost a life."); };
+  const wrong = (msg) => { const s = loseLife(); lives = s.lives; if (lives<=0) { locked(); return; } next(msg+" You lost a life. Level: "+LEVELS[lvl()].name+"."); };
   intro();
 }
 function checkInterrupted(){
@@ -3027,18 +3229,16 @@ function checkIn(mid){
 
 // ================= visual helpers =================
 const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=640&q=70`;
-const PH = {
-  coffee:"1495474472287-4d71bcdd2085", latte:"1511920170033-f8396924c348", croissant:"1555507036-ab1f4038808a", cookie:"1499636136210-6f4ee915583e",
-  smoothie:"1505252585461-04db1eb84625", gym:"1534438327276-14e5300c3a48", fitness:"1571019613454-1cb2f99b2d8b", shoes:"1542291026-7eec264c27ff",
-  yoga:"1544367567-0f2fcb009e0b", library:"1521587760476-6c12a4b040da", books:"1497633762265-9d179a990aa6", pasta:"1621996346565-e3dbc646d9a9",
-  football:"1574629810360-7efbbe195018", tennis:"1554068865-24cecd4e34b8", sunset:"1506905925346-21bda4d32df4", studygroup:"1522202176988-66273c2fd55f",
-  cafe:"1521017432531-fbd92d768814", grocery:"1542838132-92c53300491e", run:"1552674605-db6ffd4facb5", park:"1441974231531-c6227db76b6e", art:"1513364776144-60967b0f800f", events:"1492684223066-81342ee5ff30"
-};
-const KIND_PH = {cafe:"cafe", food:"pasta", gym:"gym", sport:"shoes", library:"library", culture:"art", services:"grocery", other:"grocery"};
-function offerPhoto(o, m){ if (m && m.photo) return m.photo; const t = (o.title||"").toLowerCase(); const map = [[/biscuit|cookie/,"cookie"],[/cornetto|croissant|breakfast/,"croissant"],[/shot|coffee|caff|cafè|espresso/,"coffee"],[/refill|drink|smoothie/,"smoothie"],[/shoe|running/,"shoes"],[/yoga/,"yoga"],[/class|lesson|course|month|gym|pack/,"fitness"],[/study|table/,"books"],[/shopping|grocer/,"grocery"],[/meal|lunch|dinner|pizza|pasta/,"pasta"]]; for (const [re,k] of map) if (re.test(t)) return UNS(PH[k]); return UNS(PH[KIND_PH[m.kind]||"cafe"]); }
-function actPhoto(a, m){ const t = (a.title||"").toLowerCase(); const map = [[/yoga/,"yoga"],[/run|corsa/,"run"],[/football|calcio|soccer/,"football"],[/padel|tennis/,"tennis"],[/latte|coffee/,"latte"],[/board|game/,"events"],[/study|silent/,"library"],[/workshop|art/,"art"]]; for (const [re,k] of map) if (re.test(t)) return UNS(PH[k]); return UNS(PH[KIND_PH[(m||{}).kind]||"events"]); }
-function invPhoto(iv){ const t = (iv.title||"").toLowerCase(); if (/padel|tennis/.test(t)) return UNS(PH.tennis); if (/football|calcio/.test(t)) return UNS(PH.football); if (/sunset|walk|park/.test(t)) return UNS(PH.sunset); return UNS(PH[({study:"studygroup", coffee:"cafe", walk:"park", sport:"tennis", gym:"gym", event:"events"})[iv.kind] || "events"]); }
-const CAT_PH = {cafe:"coffee", food:"pasta", fitness:"gym", more:"art", events:"events", map:"park"};
+const PH = {"cafe1": "1554118811-1e0d58224f24", "cafe2": "1501339847302-ac426a4a7cbb", "cafe3": "1445116572660-236099ec97a0", "cafe4": "1453614512568-c4024d13c247", "cafe5": "1559925393-8be0ec4767c8", "cafe6": "1521017432531-fbd92d768814", "rest1": "1514933651103-005eec06c04b", "rest2": "1517248135467-4c7edcad34c4", "rest3": "1552566626-52f8b828add9", "rest4": "1414235077428-338989a2e8c0", "rest5": "1559339352-11d035aa65de", "rest6": "1555396273-367ea4eb4db5", "gym1": "1534438327276-14e5300c3a48", "gym2": "1540497077202-7c8a3999166f", "gym3": "1571902943202-507ec2618e8f", "gym4": "1517836357463-d25dfeac3438", "gym5": "1583454110551-21f2fa2afe61", "shoe1": "1542291026-7eec264c27ff", "shoe2": "1460353581641-37baddab0fa2", "shoe3": "1491553895911-0055eca6402d", "shop1": "1556906781-9a412961c28c", "lib1": "1521587760476-6c12a4b040da", "lib2": "1481627834876-b7833e8f5570", "lib3": "1524995997946-a1c2e315a42f", "desk1": "1456513080510-7bf3a84b82f8", "desk2": "1513258496099-48168024aec0", "coffee": "1495474472287-4d71bcdd2085", "latte": "1511920170033-f8396924c348", "espresso": "1510591509098-f4fdc6d0ff04", "cappuccino": "1572442388796-11668a67e53d", "croissant": "1555507036-ab1f4038808a", "bread": "1509440159596-0249088772ff", "cookie": "1499636136210-6f4ee915583e", "cake": "1578985545062-69928b1d9587", "smoothie": "1505252585461-04db1eb84625", "juice": "1600271886742-f049cd451bba", "bubbletea": "1558857563-b371033873b8", "sandwich": "1528735602780-2552fd46c7af", "pizza": "1513104890138-7c749659a591", "pasta": "1621996346565-e3dbc646d9a9", "salad": "1512621776951-a57141f2eefd", "burger": "1568901346375-23c9450c58cd", "avotoast": "1541519227354-08fa5d50c44d", "pancakes": "1567620905732-2d1ec7ab7445", "brunch": "1533089860892-a7c6f0a88666", "tiramisu": "1571877227200-a0d98ea607e9", "spritz": "1560512823-829485b8bf24", "beer": "1535958636474-b021ee887b13", "cocktail": "1514362545857-3bc16c4c7d1b", "wine": "1510812431401-41d2bd2722f3", "yoga": "1544367567-0f2fcb009e0b", "fitness": "1571019613454-1cb2f99b2d8b", "boxing": "1549719386-74dfcbf7dbed", "spinning": "1534258936925-c58bed479fcb", "weights": "1581009146145-b5ef050c2e1e", "pt": "1571019614242-c5c5dee9f50b", "swim": "1530549387789-4c1017266635", "cycling": "1517649763962-0c623066013b", "football": "1574629810360-7efbbe195018", "tennis": "1554068865-24cecd4e34b8", "run": "1552674605-db6ffd4facb5", "bottle": "1602143407151-7111542de6e8", "events": "1492684223066-81342ee5ff30", "boardgame": "1610890716171-6b1bb98ffd09", "studygroup": "1522202176988-66273c2fd55f", "sunset": "1506905925346-21bda4d32df4", "park": "1441974231531-c6227db76b6e", "art": "1513364776144-60967b0f800f", "concert": "1501386761578-eac5c94b800a", "friends": "1529156069898-49953e39b3ac", "grocery": "1542838132-92c53300491e", "supermarket": "1604719312566-8912e9227c6a", "pasta2": "1473093295043-cdd812d0e601", "pizza2": "1574071318508-1cdbab80d002", "bagel": "1509722747041-616f39b57569", "muffin": "1607958996333-41aef7caefaa", "tea": "1544787219-7f47ccb76574", "matcha": "1515823064-d6e0c04616a7", "icecream": "1497034825429-c343d7c6a68f", "donut": "1551024601-bec78aea704b", "waffle": "1562376552-0d160a2f238d", "poke": "1546069901-ba9599a7e63c", "sushi": "1579871494447-9811cf80d66c", "wrap": "1626700051175-6818013e1d4f", "stretch": "1518611012118-696072aa579a", "kettlebell": "1517963879433-6ad2b056d712", "climbing": "1522163182402-834f871fd851", "pilates": "1518310383802-640c2de311b2", "dance": "1508700929628-666bc8bd84ea", "library4": "1507842217343-583bb7270b66", "bookshop": "1526243741027-444d633d7365", "florist": "1487070183336-b863922373d4", "barber": "1503951914875-452162b0f3f1", "laptopcafe": "1517048676732-d65bc937f952", "outdoorcafe": "1511081692775-05d0f180a065"};
+const COVER_POOL = {cafe:["cafe1","cafe2","cafe4","outdoorcafe","cafe6"], food:["rest1","rest2","rest3","rest5","rest4"], gym:["gym1","gym2","gym5","climbing"], sport:["shoe3","cycling"], library:["library4","lib1","desk2"], culture:["bookshop","art"], services:["barber","florist"], other:["supermarket","grocery"]};
+const phUrl = k => !k ? "" : /^https?:/.test(k) ? k : PH[k] ? UNS(PH[k]) : "";
+const hashN = s => { let x = 7; for (const ch of String(s)) x = (x*31 + ch.charCodeAt(0)) >>> 0; return x; };
+function placeCover(m, mid){ if (m.cover) return phUrl(m.cover); const pool = COVER_POOL[m.kind] || COVER_POOL.other; return phUrl(pool[hashN(mid||m.name) % pool.length]); }
+function offerPhoto(o, m, key){ if (m && m.ophoto && key && m.ophoto[key]) return phUrl(m.ophoto[key]); if (o && o.photo) return phUrl(o.photo); const t = (o.title||"").toLowerCase(); const map = [[/biscuit|cookie/,"cookie"],[/cornetto|croissant|breakfast/,"croissant"],[/shot|coffee|caff|cafè|espresso/,"coffee"],[/refill|drink|smoothie/,"smoothie"],[/shoe|running/,"shoes"],[/yoga/,"yoga"],[/class|lesson|course|month|gym|pack/,"fitness"],[/study|table/,"books"],[/shopping|grocer/,"grocery"],[/pizza/,"pizza2"],[/meal|lunch|dinner|pasta/,"pasta2"],[/book/,"bookshop"]]; for (const [re,k] of map) if (re.test(t)) return UNS(PH[k]); return placeCover(m, key); }
+function actPhoto(a, m, key){ if (m && m.aphoto && key && m.aphoto[key]) return phUrl(m.aphoto[key]); return actPhoto0(a, m); }
+function actPhoto0(a, m){ const t = (a.title||"").toLowerCase(); const map = [[/yoga/,"yoga"],[/run|corsa/,"run"],[/football|calcio|soccer/,"football"],[/padel|tennis/,"tennis"],[/latte|coffee/,"latte"],[/board|game/,"events"],[/study|silent/,"library"],[/workshop|art/,"art"]]; for (const [re,k] of map) if (re.test(t)) return UNS(PH[k]); return UNS(PH.events); }
+function invPhoto(iv){ const t = (iv.title||"").toLowerCase(); if (/padel|tennis/.test(t)) return UNS(PH.tennis); if (/football|calcio/.test(t)) return UNS(PH.football); if (/sunset|walk|park/.test(t)) return UNS(PH.sunset); if (iv.mid && state.merchants[iv.mid] && iv.kind==="coffee") return phUrl("cafe4"); return UNS(PH[({study:"studygroup", coffee:"cafe4", walk:"park", sport:"tennis", gym:"kettlebell", event:"friends"})[iv.kind] || "friends"]); }
+const CAT_PH = {cafe:"cafe2", food:"poke", fitness:"gym1", more:"art", events:"concert", map:"park"};
 const ph = url => `<img class="ph" src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
 document.addEventListener("error", e => { const t = e.target; if (t && t.classList && t.classList.contains("ph")) t.remove(); }, true);
 
@@ -3052,12 +3252,13 @@ const initials = s => String(s||"?").replace(/^(Caffè|Bar|The)\s+/i,"").split(/
 function rcard(x, small){
   const {mid, key, o, m} = x; const [, g1, g2] = kindArt(m.kind); const left = budgetLeft(mid, key, o); const bal = stats(S.me).balance; const cost = costOf(o); const need = cost - bal; const badge = dealBadge(o);
   const when = o.flashUntil ? "Flash · " + offerWindow(o) : !o.offPeak ? "Any time" : offerNow(o) ? "Now · " + offerWindow(o).replace(/^.*? (\d)/, "$1") : offerWindow(o);
-  return `<button class="rc ${small?"sm":""}" data-claim="${esc(mid)}|${esc(key)}"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${offerEmoji(o, m)}</span>${ph(offerPhoto(o, m))}${left<=5 && left>0 ? `<span class="rc-badge">Only ${left} left</span>` : left<=0 ? `<span class="rc-badge">Gone</span>` : ""}${m.rating ? `<span class="rc-rate">★ ${m.rating.toFixed(1)}</span>` : `<span class="rc-rate">New</span>`}<span class="rc-logo" style="color:${g2.replace("#","")?"#2B2238":""}">${esc(initials(m.name))}</span></span>
-    <span class="rc-body"><span class="rc-name">${esc(m.name)}</span><span class="rc-t">${esc(o.title)}</span><span class="rc-m">${esc(when)} | ${esc(placeDist(m).replace(/^in /,""))}</span>
+  const hook = m.rating >= 4.7 ? "Top rated" : (m.weekVisits||0) >= 20 ? "Popular" : (Date.now() - (m.createdAt||0)) < 21*864e5 ? "New on LifeOn" : "";
+  return `<button class="rc ${small?"sm":""}" data-place="${esc(mid)}" data-okey="${esc(key)}"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${offerEmoji(o, m)}</span>${ph(offerPhoto(o, m, key))}${left<=5 && left>0 ? `<span class="rc-badge">Only ${left} left</span>` : left<=0 ? `<span class="rc-badge">Gone</span>` : hook ? `<span class="rc-badge hk">${hook}</span>` : ""}${m.rating ? `<span class="rc-rate">★ ${m.rating.toFixed(1)}</span>` : `<span class="rc-rate">New</span>`}<span class="rc-logo" style="color:${g2.replace("#","")?"#2B2238":""}">${esc(initials(m.name))}</span></span>
+    <span class="rc-body"><span class="rc-name">${esc(m.name)}</span>${m.tagline && !small ? `<span class="rc-tag">${esc(m.tagline)}</span>` : ""}<span class="rc-t">${esc(o.title)}</span><span class="rc-m">${esc(when)} | ${esc(placeDist(m).replace(/^in /,""))}</span>
     <span class="rc-foot">${badge ? `<span class="rc-off">${esc(badge)}</span>` : "<span></span>"}<span class="rc-pts">${cost} <small>pts</small></span></span>${need > 0 ? `<span class="rc-need">${need} pts to go</span>` : ""}</span></button>`;
 }
-function acard(x){ const {a, m} = x; const [, g1, g2] = kindArt(m.kind);
-  return `<div class="rc"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${actEmoji(a)}</span>${ph(actPhoto(a, m))}${a.type==="team" ? `<span class="rc-badge">Looking for players</span>` : ""}<span class="rc-rate">${esc(fmtDate(a.date))}</span></span>
+function acard(x){ const {a, m, key, mid} = x; const [, g1, g2] = kindArt(m.kind);
+  return `<div class="rc" data-place="${esc(mid)}" role="button" tabindex="0" style="cursor:pointer"><span class="rc-img" style="background:linear-gradient(140deg,${g1},${g2})"><span class="rc-emoji">${actEmoji(a)}</span>${ph(actPhoto(a, m, key))}${a.type==="team" ? `<span class="rc-badge">Looking for players</span>` : ""}<span class="rc-rate">${esc(fmtDate(a.date))}</span></span>
     <span class="rc-body"><span class="rc-name">${esc(a.title)}</span><span class="rc-m">${esc(a.time)} · ${esc(m.name)} | ${esc(placeDist(m).replace(/^in /,""))}</span>${a.deal ? `<span class="rc-foot"><span class="rc-off">${esc(a.deal)}</span><span></span></span>` : ""}</span></div>`; }
 function icard(id, iv){
   const role = myRole(iv), left = spotsLeft(iv);
@@ -3077,6 +3278,34 @@ function bindVisual(){
   const qi = $("#qIn"); if (qi && route()==="explore") qi.addEventListener("search", () => { if (!qi.value) { state.q = ""; render(); } });
   $$("#view [data-locpick]").forEach(b => b.onclick = () => openLocPick());
 }
+
+function openHours(m){ if (!m.hours) return ""; const [o,c] = m.hours; const hm = pad(new Date().getHours())+":"+pad(new Date().getMinutes()); return hm >= o && hm < c ? `<span class="pl-open">Open now · until ${esc(c)}</span>` : `<span class="pl-closed">Closed · opens ${esc(o)}</span>`; }
+function openPlace(mid, focusKey){
+  const m = state.merchants[mid]; if (!m) return;
+  const el = flow(m.name); el.classList.add("pl");
+  const draw = () => {
+    const offers = shopOffers(mid), acts = shopActivities(mid), bal = stats(S.me).balance;
+    const menu = m.menu || [];
+    const pop = menu.flatMap(([sec, items]) => items.filter(i => i[2]).map(i => ({sec, n:i[0], p:i[1], ph:i[2]}))).slice(0, 8);
+    el.innerHTML = `<div class="pl-hero">${ph(placeCover(m, mid))}<button class="pl-back" data-close aria-label="Back">‹</button>${m.rating ? `<span class="pl-rate">★ ${m.rating.toFixed(1)}${m.reviews ? ` <small>(${m.reviews})</small>` : ""}</span>` : ""}<div class="pl-title"><h1>${esc(m.name)}</h1><p>${esc(KIND[m.kind]||"")} · ${esc(placeDist(m))}</p></div></div>
+    <div class="in" style="padding-top:14px">
+      <div class="row wrap" style="gap:8px">${openHours(m)}${(m.weekVisits||0) ? `<span class="pl-soc">🔥 ${m.weekVisits} LifeOn visits this week</span>` : ""}</div>
+      ${m.tagline ? `<p class="pl-tagline">${esc(m.tagline)}</p>` : ""}
+      ${(m.perks||[]).length ? `<div class="pl-perks">${m.perks.map(p => `<span>${esc(p)}</span>`).join("")}</div>` : ""}
+      <div class="row" style="gap:10px"><a class="btn ghostlink" style="flex:1" href="${esc(mapsUrl(m))}" target="_blank" rel="noopener">${ICON.pin} Directions</a><button style="flex:1" data-pci>Check in · +30</button></div>
+      ${offers.length ? `<section class="secrow"><h2>LifeOn rewards here</h2><div class="pl-offers">${offers.map(([key,o]) => { const left = budgetLeft(mid,key,o), cost = costOf(o), can = bal >= cost && left > 0 && !myWeekAt(mid); return `<div class="pl-offer ${key===focusKey?"focus":""}"><span class="pl-oimg">${ph(offerPhoto(o, m, key))}</span><span class="pl-obody"><b>${esc(o.title)}</b><span class="small muted">${esc(o.flashUntil ? "Flash · "+offerWindow(o) : offerWindow(o))}${left<=5 ? " · Only "+left+" left" : ""}</span><span class="row between" style="margin-top:4px"><span class="rc-pts">${cost} <small>pts</small></span><button class="small" data-claim="${esc(mid)}|${esc(key)}" ${can?"":"disabled"}>${left<=0?"Gone":myWeekAt(mid)?"Next week":bal<cost?(cost-bal)+" pts to go":"Get"}</button></span></span></div>`; }).join("")}</div></section>` : ""}
+      ${pop.length ? `<section class="secrow"><h2>Popular here</h2><div class="car">${pop.map(i => `<div class="mi"><span class="mi-img">${ph(phUrl(i.ph))}</span><b>${esc(i.n)}</b><span>${esc(i.p)}</span></div>`).join("")}</div></section>` : ""}
+      ${menu.length ? `<section class="card"><h2>Menu</h2>${menu.map(([sec, items]) => `<div class="mn-sec"><h3>${esc(sec)}</h3>${items.map(i => `<div class="mn-row"><span>${esc(i[0])}</span><i></i><b>${esc(i[1])}</b></div>`).join("")}</div>`).join("")}</section>` : ""}
+      ${acts.length ? carousel("Events here", acts.map(([key,a]) => acard({mid, key, a, m}))) : ""}
+    </div>`;
+    $$("[data-close]", el).forEach(b => b.onclick = () => el.remove());
+    $$("[data-claim]", el).forEach(b => b.onclick = () => { const [x,k] = b.dataset.claim.split("|"); confirmClaim(x,k); });
+    const ci = $("[data-pci]", el); if (ci) ci.onclick = () => checkIn(mid);
+    const f = $(".pl-offer.focus", el); if (f) setTimeout(() => f.scrollIntoView({behavior:"smooth", block:"center"}), 250);
+  };
+  draw();
+}
+
 function openLocPick(){
   const el = flow("Location");
   el.innerHTML = `<div class="in"><div class="row between"><h2>Where are you?</h2><button class="ghost small" data-close>Close</button></div><div class="card"><button class="full" id="lpGps">${ICON.pin} Use my location</button><label for="lpTown">Or search your city${townField("lpTown", myTown())}</label><button class="ghost full" id="lpSave">Save</button></div></div>`;
@@ -3093,7 +3322,7 @@ function offerRow(x){
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="cost">${costOf(o)}<small>pts</small></div>
       <button class="small" data-claim="${esc(mid)}|${esc(key)}" ${(bal<costOf(o)||left<=0||already||!S.canWrite)?"disabled":""}>${left<=0?"Gone":already?"Next week":"Get"}</button></div></div>`;
 }
-function bindOfferButtons(){ $$("#view [data-claim]").forEach(b=>b.addEventListener("click", ()=>{ const [mid,key] = b.dataset.claim.split("|"); confirmClaim(mid,key); })); }
+function bindOfferButtons(){ $$("#view [data-place]").forEach(b=>b.addEventListener("click", e=>{ if (e.target.closest("[data-inv-join]")) return; openPlace(b.dataset.place, b.dataset.okey); })); $$("#view [data-claim]").forEach(b=>b.addEventListener("click", ()=>{ const [mid,key] = b.dataset.claim.split("|"); confirmClaim(mid,key); })); }
 function confirmClaim(mid, key){
   const m = state.merchants[mid], o = m?.offers?.[key]; if (!o) return;
   const sc = flow("Get reward"); sc.style.zIndex = 30;
@@ -3132,7 +3361,7 @@ function viewExplore(){
   if (t==="map") { const pl = mapPlaces();
     body = `<section class="card"><div class="row between"><h2>Around you</h2><button class="ghost small" id="locBtn">${ICON.pin} ${state.here?"Update":"Use my location"}</button></div>
       <div id="map" role="img" aria-label="Map of partner places"></div><div id="mapInfo"></div></section>
-    <section class="card"><h3>Partner places</h3>${pl.length?`<div class="list">${pl.map(([mid,m])=>`<div class="offer"><div class="ico">${ICON[m.kind]||ICON.other}</div><div style="min-width:0"><div class="t">${esc(m.name)}</div><div class="b">${esc(KIND[m.kind]||"")} · ${esc(placeDist(m))}</div></div><div style="display:flex;flex-direction:column;gap:6px"><a class="btn small ghostlink" href="${esc(mapsUrl(m))}" target="_blank" rel="noopener">Directions</a><button class="small" data-checkin="${esc(mid)}">Check in</button></div></div>`).join("")}</div>`:`<p class="muted small">No partner places yet.</p>`}</section>
+    <section class="card"><h3>Partner places</h3>${pl.length?`<div class="list">${pl.map(([mid,m])=>`<div class="offer"><div class="ico" style="position:relative;overflow:hidden">${ICON[m.kind]||ICON.other}${ph(placeCover(m, mid))}</div><div style="min-width:0;cursor:pointer" data-place="${esc(mid)}"><div class="t">${esc(m.name)} ›</div><div class="b">${esc(KIND[m.kind]||"")} · ${esc(placeDist(m))}</div></div><div style="display:flex;flex-direction:column;gap:6px"><a class="btn small ghostlink" href="${esc(mapsUrl(m))}" target="_blank" rel="noopener">Directions</a><button class="small" data-checkin="${esc(mid)}">Check in</button></div></div>`).join("")}</div>`:`<p class="muted small">No partner places yet.</p>`}</section>
     <section class="card"><h3>More places</h3><p class="small muted">Open in Google Maps, near you.</p>
       <div class="chips">${[["gym","Gyms"],["park","Parks"],["hiking trail","Trails"],["sports field","Sports fields"],["swimming pool","Pools"],["library","Libraries"],["cafe","Cafés"]].map(([q,l])=>`<a class="chip" href="${esc(searchUrl(q))}" target="_blank" rel="noopener" style="text-decoration:none">${l} ↗</a>`).join("")}</div></section>
     ${otherAppsCard()}`; }
@@ -3174,8 +3403,9 @@ function showPin(){
   const box = $("#mapInfo"); if (!box) return; const mid = state.mapSel, m = state.merchants[mid];
   if (!m) { box.innerHTML = `<p class="small muted" style="margin-top:8px">Tap a pin to see the place.</p>`; return; }
   const offers = shopOffers(mid);
-  box.innerHTML = `<div class="offer" style="margin-top:10px;background:var(--sunk);border-radius:16px;padding:12px"><div class="ico">${ICON[m.kind]||ICON.other}</div><div style="min-width:0"><div class="t">${esc(m.name)}</div><div class="b">${esc(KIND[m.kind]||"")} · ${esc(placeDist(m))}</div>${offers[0] ? `<div class="chips" style="margin-top:6px"><span class="chip hot" style="white-space:normal">${esc(offers[0][1].title)}</span></div>` : ""}</div><div style="display:flex;flex-direction:column;gap:6px"><a class="btn small ghostlink" href="${esc(mapsUrl(m))}" target="_blank" rel="noopener">Directions</a><button class="small" data-checkin="${esc(mid)}">Check in</button></div></div>`;
+  box.innerHTML = `<div class="offer" style="margin-top:10px;background:var(--sunk);border-radius:16px;padding:12px"><div class="ico" style="position:relative;overflow:hidden">${ICON[m.kind]||ICON.other}${ph(placeCover(m, mid))}</div><div style="min-width:0;cursor:pointer" data-pinplace="${esc(mid)}"><div class="t">${esc(m.name)} ›</div><div class="b">${esc(KIND[m.kind]||"")} · ${esc(placeDist(m))}</div>${offers[0] ? `<div class="chips" style="margin-top:6px"><span class="chip hot" style="white-space:normal">${esc(offers[0][1].title)}</span></div>` : ""}</div><div style="display:flex;flex-direction:column;gap:6px"><a class="btn small ghostlink" href="${esc(mapsUrl(m))}" target="_blank" rel="noopener">Directions</a><button class="small" data-checkin="${esc(mid)}">Check in</button></div></div>`;
   $$("[data-checkin]", box).forEach(b => b.onclick = () => checkIn(b.dataset.checkin));
+  $$("[data-pinplace]", box).forEach(b => b.onclick = () => openPlace(b.dataset.pinplace));
 }
 function bindExplore(){
   bindVisual(); $$("[data-clearq]").forEach(b => b.onclick = () => { state.q = ""; state.cat = "all"; render(); });
@@ -3381,7 +3611,7 @@ function viewShop(){
   const code = mine ? state.myCode : state.teamkeys[mid]?.code;
   const head = `<section class="card" style="background:var(--teal);color:var(--teal-ink)"><div class="row between"><div><h2>${esc(m.name)}</h2><p class="small" style="opacity:.9">${esc(KIND[m.kind]||"")} · ${esc(m.town)}${m.example?" · Example":""}</p></div><span class="chip ${pro?"pro":""}" style="${pro?"":"background:rgba(255,255,255,.2);color:inherit;box-shadow:none"}">${esc(planDef(mid).label)}</span></div></section>
   ${mid!==S.me?`<div class="row"><a href="#team" class="link small">‹ Back to Team</a></div>`:""}
-  <div class="seg" role="group" aria-label="Shop">${[["results","Results"],["check","Check code"],["offers","Rewards"],["acts","Events"],["plan","Subscription"]].map(([k,l])=>`<button type="button" data-st="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</div>`;
+  <div class="seg" role="group" aria-label="Shop">${[["results","Results"],["page","Your page"],["check","Check code"],["offers","Rewards"],["acts","Events"],["plan","Subscription"]].map(([k,l])=>`<button type="button" data-st="${k}" aria-pressed="${t===k}">${l}</button>`).join("")}</div>`;
   let body = "";
   if (t==="results") body = `<section class="card"><h2>This month</h2>
       <div class="grid2"><div class="stat"><span class="n">${n.visits}</span><span class="k">visits from LifeOn</span></div><div class="stat"><span class="n">${n.newCustomers}</span><span class="k">new customers</span></div>
@@ -3424,6 +3654,15 @@ function viewShop(){
       <label for="aAud">Mostly for<select id="aAud"><option value="all">Everyone</option><option value="study">Students</option><option value="work">Workers</option><option value="free">Free time</option></select></label>
       <button class="full" type="submit">Publish activity</button></form>`}
     <section class="card"><h3>Your activities</h3>${acts.length?`<div class="list">${acts.map(([k,a])=>`<div class="row between"><div style="min-width:0"><b>${esc(a.title)}</b><div class="small muted">${esc(fmtDate(a.date))} ${esc(a.time)}${a.deal?" · "+esc(a.deal):""}${a.date<today()?" · past":""}</div></div><button class="ghost small" data-delact="${esc(k)}">Delete</button></div>`).join("")}</div>`:`<p class="muted small">No activities yet.</p>`}</section>`;
+  if (t==="page") { const menuTxt = (m.menu||[]).flatMap(([sec, items]) => items.map(i => [sec, i[0], i[1]].join(" | "))).join("\n");
+    body = `<section class="card"><div class="row between"><h2>Your page on LifeOn</h2><button class="ghost small" data-preview>Preview</button></div><p class="small muted">This is what convinces people to choose you instead of the place next door.</p>
+      <form id="pageForm" style="display:flex;flex-direction:column;gap:12px">
+        <label for="pgTag">One line that makes people come<input id="pgTag" maxlength="80" value="${esc(m.tagline||"")}" placeholder="e.g. Fresh pasta made every morning"></label>
+        <label for="pgPerks">Why choose you (comma separated)<input id="pgPerks" maxlength="200" value="${esc((m.perks||[]).join(", "))}" placeholder="e.g. 📶 Free Wi-Fi, 🔌 Sockets, ☀️ Terrace"></label>
+        <div class="grid2"><label for="pgOpen">Opens<input id="pgOpen" type="time" value="${esc((m.hours||[])[0]||"")}"></label><label for="pgClose">Closes<input id="pgClose" type="time" value="${esc((m.hours||[])[1]||"")}"></label></div>
+        <label for="pgCover">Cover photo (link to your photo)<input id="pgCover" type="url" value="${esc(/^https?:/.test(m.cover||"") ? m.cover : "")}" placeholder="https://…"></label>
+        <label for="pgMenu">Menu: one line per item, "Section | Item | Price"<textarea id="pgMenu" rows="8" style="font:inherit;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:11px 12px" placeholder="Coffee | Cappuccino | €1.60">${esc(menuTxt)}</textarea></label>
+        <button class="full" type="submit">Save page</button></form></section>`; }
   if (t==="plan") body = `<section class="card"><h2>Plans</h2><p class="small muted">Pick what fits your shop. You can change any time.</p>${planCards(planOf(mid), mid, m.planRequested)}
       <p class="small muted">Payment by bank transfer or payment link from the LifeOn team.</p></section>
     <form class="card" id="ticketForm"><h3>Average spend per customer</h3><p class="small muted">Used for your estimated net.</p><div class="row"><input id="tkVal" type="number" min="1" max="500" step="0.5" value="${esc(m.avgTicket||6)}" aria-label="Average spend in euro"><button class="teal small" type="submit">Save</button></div></form>
@@ -3432,6 +3671,13 @@ function viewShop(){
 }
 function bindShop(){
   const mid = state.shopMid || S.me; const m = state.merchants[mid]; const mine = mid===S.me;
+  const pv = $("[data-preview]"); if (pv) pv.onclick = () => openPlace(mid);
+  const pf = $("#pageForm"); if (pf) pf.onsubmit = async e => { e.preventDefault(); const nm = clone(m);
+    nm.tagline = $("#pgTag").value.trim().slice(0,80); nm.perks = $("#pgPerks").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,6);
+    const o = $("#pgOpen").value, c = $("#pgClose").value; nm.hours = o && c ? [o,c] : null;
+    const cv = $("#pgCover").value.trim(); if (/^https:\/\//.test(cv)) nm.cover = cv; else if (!cv && /^https?:/.test(nm.cover||"")) delete nm.cover;
+    const secs = []; for (const line of $("#pgMenu").value.split("\n")) { const p = line.split("|").map(s=>s.trim()); if (p.length < 2 || !p[1]) continue; const [sec, item, price] = p.length >= 3 ? p : ["Menu", p[0], p[1]]; let s = secs.find(x => x[0]===sec); if (!s) { s = [sec.slice(0,30), []]; secs.push(s); } const old = (m.menu||[]).flatMap(x=>x[1]).find(i => i[0]===item); s[1].push(old && old[2] ? [item.slice(0,50), (price||"").slice(0,12), old[2]] : [item.slice(0,50), (price||"").slice(0,12)]); }
+    nm.menu = secs.slice(0,8); if (await saveShop(mid, nm)) toast("Page saved"); };
   $$("[data-pick-plan]").forEach(b=>b.onclick=()=>{ state.bizPlan = b.dataset.pickPlan; $$("[data-pick-plan]").forEach(x=>{ const on = x.dataset.pickPlan===state.bizPlan; x.classList.toggle("chosen", on); x.setAttribute("aria-pressed", String(on)); const ch = $(".choose", x); if (ch) ch.textContent = on ? "✓ Selected" : "Choose "+BIZ[x.dataset.pickPlan].label; }); const ps = $("#planSummary"); if (ps) ps.innerHTML = planSummary(); });
   const rf = $("#regForm"); if (rf) { rf.onsubmit = async e => { e.preventDefault();
     const piva = $("#rPiva").value.replace(/\s/g,""), ateco = $("#rAteco").value.trim();
