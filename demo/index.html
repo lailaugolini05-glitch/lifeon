@@ -2063,7 +2063,7 @@ const LANG_EN_NAME = {en:"English", it:"Italian", es:"Spanish", fr:"French", de:
 const COUNTRIES = {IT:"Italy", ES:"Spain", FR:"France", DE:"Germany", CH:"Switzerland", GB:"United Kingdom", US:"United States", OTHER:"Other"};
 const LI = {it:0, es:1, fr:2, de:3};
 const LANG_KEY = "lifeon-lang", COUNTRY_KEY = "lifeon-country";
-let LANG = (() => { try { const l = localStorage.getItem(LANG_KEY); if (l && LANGS[l]) return l; } catch(e){} const n = (navigator.language||"en").slice(0,2).toLowerCase(); return LANGS[n] ? n : "en"; })();
+let LANG = (() => { try { const q = new URLSearchParams(location.search).get("lang"); if (q && LANGS[q]) { try { localStorage.setItem(LANG_KEY, q); } catch(e){} return q; } } catch(e){} try { const l = localStorage.getItem(LANG_KEY); if (l && LANGS[l]) return l; } catch(e){} const n = (navigator.language||"en").slice(0,2).toLowerCase(); return LANGS[n] ? n : "en"; })();
 let COUNTRY = (() => { try { const c = localStorage.getItem(COUNTRY_KEY); if (c && COUNTRIES[c]) return c; } catch(e){} const r = ((navigator.language||"").split("-")[1]||"").toUpperCase(); if (COUNTRIES[r]) return r; return ({it:"IT", es:"ES", fr:"FR", de:"DE", en:"GB"})[LANG] || "OTHER"; })();
 function tr1(s){
   if (LANG === "en" || !s) return null;
