@@ -2356,7 +2356,7 @@ function shopActivities(mid){
   list = list.slice(0, planDef(mid).acts);
   return list;
 }
-function liveOffers(){ const out=[]; for (const mid of Object.keys(state.merchants)) if (approved(mid)) for (const [key,o] of shopOffers(mid)) out.push({mid, key, o, m:state.merchants[mid]}); return out; }
+function liveOffers(){ const out=[]; for (const mid of Object.keys(state.merchants)) if (approved(mid) && mid !== S.me) for (const [key,o] of shopOffers(mid)) out.push({mid, key, o, m:state.merchants[mid]}); return out; }
 function liveActivities(){ const out=[]; for (const mid of Object.keys(state.merchants)) if (approved(mid)) for (const [key,a] of shopActivities(mid)) out.push({mid, key, a, m:state.merchants[mid]}); return out.sort((x,y)=>(x.a.date+x.a.time).localeCompare(y.a.date+y.a.time) || dist(x.m)-dist(y.m)); }
 function offerWindow(o){
   if (o.flashUntil) return "until "+new Date(o.flashUntil).toTimeString().slice(0,5);
